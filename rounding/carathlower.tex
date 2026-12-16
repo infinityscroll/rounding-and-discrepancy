@@ -1,0 +1,129 @@
+\subsection{A lower bound even for arbitrary weights}
+
+\begin{theorem}\label{thm:carathlower}
+For $H=\log(m/k)$ sufficiently large there are $n\le m$ binary columns
+$v_1,\ldots,v_n\in\{0,1\}^m$ with mean $\bar v$ such that every
+convex combination $y$ of at most $k$ of them satisfies
+\[
+          \max_i(y_i-\bar v_i)\ \ge\ J^{-1}((H-10\log H)/k).
+\]
+In particular, the right hand side is asymptotic to
+$\sqrt{H/(2k)}$ when $H=o(k)$.
+\end{theorem}
+
+\begin{proof}
+Choose $k\le n\le m$ and $0<p<1$ with $pn$ integral as specified
+below. Take the rows independently as uniform $pn$-subsets.
+Thus $\bar v=p\mathbf1$ exactly. Fix $k$ column indices and
+nonnegative weights $w_j$ summing to one on them, allowing zeros.
+Given $s$ hits on these indices in one row, the hit set $S$ is a
+uniform $s$-subset. We first show that for $s/k$ bounded away
+from zero and one,
+\[
+       \Pr\Big(\sum_{j\in S}w_j\ge s/k\ \Big|\ |S|=s\Big)
+                    \ \ge\ c>0
+\]
+uniformly over the weights.
+
+Indeed, write $u_j=w_j-1/k$ and $Z=\sum_{j\in S}u_j$.
+If $u=0$ this is immediate. Otherwise $\mathbb E Z=0$ and
+$\mathbb E Z^2=s(k-s)\|u\|_2^2/(k(k-1))$ by sampling without
+replacement. For an independent copy $S',Z'$, Jensen gives
+$\mathbb E Z^4\le\mathbb E(Z-Z')^4$. Given the intersection
+and symmetric difference of the two sets, pair the elements of
+the difference uniformly, assigning one member of each pair
+to each set by independent fair coins. This gives the conditional
+law by symmetry. For a fixed pairing the fourth moment of the
+resulting signed sum is at most
+$3(\sum_{\{i,j\}}(u_i-u_j)^2)^2\le12\|u\|_2^4$ by expansion.
+Hence $\mathbb E|Z|\ge(\mathbb E Z^2)^{3/2}/(\mathbb E Z^4)^{1/2}
+\gtrsim\|u\|_2$ by H\"older. Apply Cauchy--Schwarz to the positive
+part, whose expectation is $\mathbb E|Z|/2$, to obtain the claim.
+
+\paragraph{Uniformity over all real weights.}
+Set $U=(H-10\log H)/k$ and $d=J^{-1}(U)$. Let $q$ be a uniform
+lower bound on
+the probability that a fresh row gives weighted sum strictly
+larger than $p+d$. On a fixed support of size $k$ the simplex
+cut by all $m$ upper bounds is a polytope. If nonempty, it has
+a vertex determined by the sum equality and $k-1$ independent
+additional equalities from these rows and the nonnegativity
+constraints. For each such choice expose only the selected rows.
+Discard singular systems and candidates outside the simplex.
+The remaining rows are independent of the candidate, so the
+probability that some support and weights succeed is at most
+\[
+ \binom nk\binom{m+k}{k-1}(1-q)^{m-k+1}.
+\]
+The logarithm of the combinatorial factor is $O(kH)$. It thus
+suffices to have $mq/(kH)\to\infty$.
+
+\paragraph{When $k>H^2$.}
+Take $n=2k\lceil H^3\rceil$ and $p=1/2$. We have $d\sim\sqrt{H/(2k)}$.
+As $J(d)\ge2d^2$, Taylor expansion gives
+\[
+ k\,\mathrm{KL}(1/2+d\Vert 1/2)
+          \le kJ(d)+O(kd^4)=H-10\log H+O(1).
+\]
+Use the integers
+$k(1/2+d)<s\le k(1/2+d)+\sqrt{k/H}$. As in the proof of
+Theorem~\ref{thm:sign}, conditioning independent Bernoulli
+trials on their total and applying Stirling's inequalities gives
+\[
+ \Pr(|S|=s)\ \gtrsim\
+ k^{-1/2}\exp\{-k\,\mathrm{KL}(s/k\Vert p)\}.
+\]
+Indeed the conditioning factor is bounded below since the
+additional exponent is $O((s-kp)^2/(n-k))=O(H^{-2})$.
+The exponent in the display is at most $H-10\log H+O(1)$,
+as the derivative of the divergence in its first argument is
+$O(\sqrt{H/k})$ throughout the window. Summing and applying
+the conditional weight bound gives $q\gtrsim e^{-H}H^{19/2}$.
+
+\paragraph{When $k\le H^2$.}
+Set $n=m$. Let $p_0$ attain the infimum defining $J(d)$ and
+$q_0=p_0+d$. This minimum exists by lower semicontinuity, and
+$p_0>0$. We claim
+\[
+ 1-d\le e^{-U},\qquad p_0\gtrsim e^{-U},\qquad 1-p_0\gtrsim 1 .
+\]
+Indeed $U\le-\log(1-d)$ by testing $p_0$'s competitor $1-d$.
+For $d\le1/12$, testing $1/2$ gives $U\le3d^2$, whereas
+integrating the second derivative in the first argument gives
+$U\ge d^2/(2q_0)$ and $U\ge d^2/(2(1-p_0))$. Thus $p_0\ge1/12$
+and $1-p_0\ge1/6$. For $d>1/12$, use $1-p_0\ge d$ and
+\[
+ \log(1/p_0)\le (U+\log 2)/q_0\le (U+\log 2)/d
+                          \le U+O(1),
+\]
+since $U(1-d)\le Ue^{-U}$.
+
+Choose $p=(\lceil mp_0\rceil-1)/m$ and $s=\lceil kq_0\rceil$.
+Then $mp\gtrsim m e^{-U}\ge kH^{10}$ and $z=s/k>p+d$.
+We check the loss from rounding even if $q_0$ is very close to one:
+\[
+ k\,\mathrm{KL}(z\Vert p)\le kU+2\log k+O(1).
+\]
+Replacing $p_0$ by $p$ costs at most $k\log(p_0/p)=O(1)$.
+For the change from $q_0$ to $z$ the binary entropy term costs
+at most $\log k+1$ after multiplication by $k$. Indeed entropy
+differences are bounded by the entropy of the difference by
+concavity and symmetry, and $z-q_0\le1/k$ (use $\log2$ for $k=1$).
+The remaining term is at most
+\[
+ k(z-q_0)\log((1-p_0)/p_0)
+ \le \min(1,k e^{-U})(U+O(1))\le\log k+O(1).
+\]
+The last step follows by splitting at $U=\log k$.
+
+The probability of $s$ hits is at least
+$(1-o(1))\Pr(\mathrm{Bin}(k,p)=s)$, by expanding the falling
+factorials since $k^2/(mp)+k^2/(m(1-p))=o(1)$.
+The binomial mass is at least $\exp(-k\,\mathrm{KL}(z\Vert p))/(k+1)$
+by comparing with the mode at parameter $z$. Conditional on $s$
+hits, the weighted sum is at least $z$ with probability at least
+$1/k$. In a random cyclic ordering of the $k$ indices the $k$
+successive blocks of size $s$ have average weight $z$ and each
+is uniform. Hence $q\gtrsim e^{-H}H^{10}/k^4\ge e^{-H}H^2$
+up to an absolute factor, enough for the union bound.
+\end{proof}

@@ -1,0 +1,167 @@
+\section{Deterministic rounding at the large-deviation rate}\label{sec:upper}
+
+\begin{theorem}\label{thm:upper}
+Let $A$ be any finite matrix with $m$ rows and entries in $[0,1]$.
+Let $b_i\ge k$ and $c\ge0$, and suppose $Ax\ge b$, $x\ge0$ is
+feasible with minimum cost $C$ for the objective $c^\top x$.
+For $H=\log(m/k)\ge1002$ an integral cover of cost at most
+\[
+                   \frac{t(k,H+2\log H+80)}{k}\, C
+\]
+exists. For rational input encoded in binary there is a deterministic
+polynomial-time algorithm producing such a cover.
+\end{theorem}
+
+We give the details of the implementation because a rounding
+argument allowing exact comparisons of real-valued potentials
+would leave a precision question. We use the following form of
+rectangular discrepancy, proved in Appendix~\ref{app:round}.
+The cost constraint is included in the rounding.
+
+\begin{lemma}\label{lem:finish}
+Given an $m$ by $u$ matrix $M$ with entries of absolute value at
+most one, $1\le u\le m$, a vector $y\in[0,1]^u$ and costs $c\ge0$,
+one can find $z\in\{0,1\}^u$ with
+\[
+      c^\top z\le c^\top y,\qquad
+      \|M(z-y)\|_\infty\le 2048\sqrt{u\log(2m/u)} .
+\]
+For rational data this can be done deterministically in polynomial
+bit complexity.
+\end{lemma}
+
+\subsection{Rational parameters and a common potential}
+
+Use a basic optimal solution $x$ of the relaxation and restrict
+to its at most $m$ positive coordinates. For rational data one
+may solve the LP exactly, then minimize successive coordinates
+on the optimal face, fixing each attained minimum. The final
+singleton is a vertex, and each intermediate optimum is attained
+at a vertex of the original LP. Thus all added constants have
+polynomial bit length and the procedure takes polynomial time. Write
+$\rho_i=b_i/k\ge1$. To choose an integer multiplier without
+comparisons involving logarithms, put
+\[
+ L(a,b)=\sum_{a<j\le b}1/j,\qquad
+ h=\lfloor L(k,m)\rfloor,\quad l=\lfloor L(1,h)\rfloor,\qquad
+ D(v)=v-k-kL(k,v).
+\]
+We run this branch whenever $h\ge1000$, so $H\ge1000$.
+If $k>m$ or $h<1000$, use the separate bound of
+Section~\ref{sec:all}. Let $t$ be the largest integer in $[k,m]$
+with $D(t)\le h+2l+80$. Then
+\begin{equation}\label{eq:rate}
+ H+2\log H+70 < I(k,t) \le H+2\log H+80\le1.1H.
+\end{equation}
+Indeed $0\le\log(b/a)-L(a,b)\le 1/a-1/b$ by integral comparison,
+so $h>H-2$, $l>\log h-2$ and $0\le D(v)-I(k,v)<1$.
+The increments of $D$ are less than one, and
+$D(m)\ge k(e^H-1-H)>1.1H$. In particular $H\ge1002$ ensures
+$h\ge1000$. Also
+\begin{equation}\label{eq:sandwich}
+ \frac{(t-k)^2}{2t}\le I(k,t)=\int_k^t\frac{z-k}{z}\,dz
+       \le\frac{(t-k)^2}{2k},
+ \qquad
+ \sqrt{2kH}<t-k\le2.2H+\sqrt{2.2kH}.
+\end{equation}
+
+Write $(t/k)x=g+y^0$ with $g$ the coordinatewise floor. Keep $g$
+fixed. We seek to round $y^0$ without increasing cost.
+For an integer $k<s<t$ put $q=1-s/t$ and define
+\[
+ d_i=s\rho_i-A_i g,\qquad
+ F_i(y)=(t/s)^{\lceil d_i\rceil}\prod_j(1-q A_{ij}y_j),
+ \qquad F(y)=\sum_{i:\ d_i>0} F_i(y),
+\]
+where $A_i$ is the $i$th row and only terms with $d_i>0$ are formed.
+Since $A_i(g+y^0)\ge t\rho_i$, every retained $d_i$ is at most
+$m$ regardless of the size of the demand. All factors are rational
+for rational data. Two inequalities are central.
+\begin{align}
+ A_i(g+y)\le s\rho_i,\ d_i>0 &\ \Longrightarrow\ F_i(y)\ge1
+                         \qquad(y\in[0,1]^n),\label{eq:tight}\\
+ F(y^0)&\le \frac{k e^{-70}}{H^2}(t/k)^{s-k+1}.\label{eq:start}
+\end{align}
+Here $n$ denotes the number of retained variables.
+For \eqref{eq:tight} use $\log(1-qz)\ge z\log(1-q)$ on $[0,1]$.
+In the other direction, $\theta=\log(t/s)\ge q$ gives
+\[
+ F_i(y^0)\le (t/s)\exp\{\theta s\rho_i-qt\rho_i\}
+           =(t/s)\exp\{-\rho_i I(s,t)\}.
+\]
+Now $I(s,t)\ge I(k,t)-(s-k)\log(t/k)$ by integration.
+Use $m=ke^H$ and \eqref{eq:rate} to obtain \eqref{eq:start}.
+
+\subsection{Two-coordinate rounding for \texorpdfstring{$k\le2^{40}h^2$}{smaller demands}}
+Choose $s=k+1$. By \eqref{eq:sandwich},
+$t/(\sqrt k H)\le2^{20}+2.2+\sqrt{2.2/H}<2^{21}$.
+Thus $F(y^0)<2^{42}e^{-70}<1$.
+While two coordinates are fractional, move on a line preserving
+cost with direction entries of opposite signs on those coordinates.
+If either cost is zero, move that coordinate alone. Every product
+is concave along the line, since the two varying affine factors
+have slopes of opposite signs, or one slope is zero. Choose the
+endpoint of the feasible segment in the cube with smaller $F$,
+breaking ties in a fixed order. This preserves $F<1$ and fixes
+at least one coordinate. When at most one fractional coordinate
+remains, \eqref{eq:tight} gives coverage at least $s\rho_i$ in
+every row, including the omitted rows by $A_i g\ge s\rho_i$.
+Rounding the last coordinate down loses at most one and leaves
+coverage at least $k\rho_i$.
+
+\subsection{Reducing the dimension for \texorpdfstring{$k>2^{40}h^2$}{larger demands}}
+
+Set
+\[
+  B=\lfloor\sqrt{k/h}\rfloor,\quad s=k+B,\quad
+  R=\lfloor 2^{-38} k/h^2\rfloor,\quad \beta=t/s-1.
+\]
+Then $R\ge4$ and $R\ge2^{-39}k/h^2$.
+By \eqref{eq:sandwich}, $s<t$, $t/k-1\le2\sqrt{H/k}$,
+$\beta^2\le4H/k$ and $(B+1)\log(t/k)<3$.
+Thus $F(y^0)\le 2^{39}e^{-67}R<R/64$.
+
+Stay in the unit cube, preserve the initial cost and require
+$A_i(g+y)\ge s\rho_i$ for retained rows. Define
+\[
+ V(y)=\sum_j y_j(1-y_j),\qquad
+ \Phi(y)=F(y)+\frac{R}{64h}\log(1+V(y)/R).
+\]
+Since $\log(1+m/(4R))\le H+39\log 2+2\log h\le2h$,
+we have $\Phi(y^0)\le3R/64$. At any point with
+$\Phi(y)\le\Phi(y^0)$, fewer than $R$ retained rows are tight
+by \eqref{eq:tight}. We exploit this low number of equalities
+to reduce the dimension without paying for rounding error yet.
+
+\paragraph{A direction of negative curvature.}
+Suppose $u\ge4R$ coordinates are strictly between zero and one.
+Restrict derivatives and linear forms to these coordinates.
+Let $P$ project orthogonally onto the joint kernel of the tight
+retained rows and the cost vector. Then $Q=\mathrm{Id}-P$ has
+rank at most $R+1$. For a retained row set
+$a_j=qA_{ij}/(1-qA_{ij}y_j)\in[0,\beta]$. Affinity in each
+coordinate gives
+\[
+ \nabla^2F_i=F_i\big(aa^\top-\operatorname{diag}(a_j^2)\big),\quad
+ \operatorname{tr}(P\nabla^2F_i)=
+ F_i\Big(\sum_j Q_{jj}a_j^2-a^\top Qa\Big)
+ \le F_i(R+1)\beta^2 .
+\]
+Because $F\le R/4$, the sum is at most $2R^2 H/k\le R/(64h)$.
+On the other hand,
+\[
+ \operatorname{tr}\big(P\nabla^2\log(1+V/R)\big)
+   =-\frac{2\operatorname{rank}P}{R+V}
+       -\frac{\|P\nabla V\|_2^2}{(R+V)^2}\le-2 ,
+\]
+since $\operatorname{rank}P\ge u-R-1\ge u/2$ and $V\le u/4$.
+Thus $\operatorname{tr}(P\nabla^2\Phi)\le-R/(64h)$.
+For any symmetric $W$,
+\begin{equation}\label{eq:project}
+       \sum_j(Pe_j)^\top W(Pe_j)=\operatorname{tr}(PW)
+\end{equation}
+because $P^2=P$. Some direction $v=\pm Pe_j$ therefore has norm
+at most one and second derivative at most
+$-R/(64hm)\le-m^{-2}$. Choose its sign for nonpositive first
+derivative. All choices use rational derivatives, including those
+of the logarithm.

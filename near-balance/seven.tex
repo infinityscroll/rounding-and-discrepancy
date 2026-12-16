@@ -1,0 +1,183 @@
+\section{Classification of seven-set obstructions}\label{sec:seven}
+
+Let $F$ be a Fano incidence matrix, with seven triples as rows and
+each pair of points on exactly one triple. Write $D=J-F$, with $J$
+the all-ones matrix, and denote columns by subscripts.
+Each vertex in the union of seven sets has a nonzero column giving
+its membership in the sets. The following classification uses a
+finite computation.
+
+\begin{theorem}\label{thm:seven}
+Seven odd sets admit no coloring of imbalance one on each set if and
+only if, up to permutations, their columns have one of the following
+forms.
+\begin{enumerate}
+\item Each $F_i$ occurs an odd number of times.
+\item Each $D_i$ occurs an odd number of times, with one additional
+column $\mathbf1$.
+\item For a point $p$, each $D_i$ with $i\ne p$ occurs an odd
+number of times, $D_p$ occurs an even number $n_p$ of times and
+$F_p$ occurs an odd number $m$ of times. Either $n_p=0$ or $m=1$.
+\end{enumerate}
+No other columns occur. In particular, for $N=2k+1$ with $k\ge1$,
+\[
+  m_k(N)=7
+  \quad\Longleftrightarrow\quad
+  N\equiv3\pmod6\quad\text{or}\quad N\equiv5\pmod8 .
+\]
+\end{theorem}
+
+\begin{proof}
+Throughout, norms are Euclidean. The first two forms are obstructions by the norm computations in
+Theorem~\ref{thm:six}, which require only the parities of the block sizes.
+In the third form let $u$ list the imbalances on the $D_i$ blocks
+and let $w$ be that on the $F_p$ block. Put $v=u-we_p$ and
+$S=\sum_i v_i$. Each $v_i$ is odd. Then
+\[
+  \|Du+wF_p\|^2=\|Dv+w\mathbf1\|^2
+     =2\|v\|^2+2(S+2w)^2-w^2 .
+\]
+For $m=1$ this is at least $15$. For $n_p=0$ we have $v_p=-w$,
+so the expression is at least $12+w^2+2\ge15$.
+
+Now suppose that the incidence matrix $A$ has no such coloring.
+Discard isolated vertices. As in Theorem~\ref{thm:six}, consider the vertices of
+\[
+  P=\{z\in[0,1]^n: Az=A\mathbf1/2\}.
+\]
+Every vertex has exactly seven fractional coordinates. Indeed
+there are at most seven by independence, and the proof for at most
+six fractional coordinates in Theorem~\ref{thm:six} still works with
+seven rows, since every union bound there has failure probability
+at most $7/10$. Write $B$ for the seven fractional columns and $x$
+for the corresponding coordinates. Every entry of $Bx$ is
+half-integral with odd numerator.
+
+\smallskip\noindent\textit{The finite check.}
+A rounding up on positions $T\subseteq[7]$ is ruled out by a
+row $R$ of sum $q+1/2$ precisely when
+$|R\cap T|\notin\{q,q+1\}$. The seven rows must together rule out
+all $128$ choices. Sort the coordinates decreasingly and, by
+simultaneous complementation and reversal if needed, take $x_4\le1/2$.
+
+Enclose each $x_i$ in $(l_i/a,(l_i+1)/a]$. Start with $a=8$,
+$8>l_1\ge\cdots\ge l_7\ge0$, $l_4<4$. Keep a potential nonempty
+row $R$ with $0\le q<|R|$ if
+\[
+       0<a(q+1/2)-\sum_{i\in R} l_i\le |R|.
+\]
+This retains every actual row. If all candidates have $|R|=2q+1$,
+then $Bx=B\mathbf1/2$, forcing $x=\mathbf1/2$. If all have
+$|R|=4$ and $q=1$, similarly $x=3\mathbf1/8$. Otherwise discard
+the box if no seven candidates can exclude every rounding. To test
+this, take any remaining rounding and branch over every candidate
+excluding it, deleting all roundings excluded by that candidate.
+Every cover must take at least one such branch. Bisect the intervals
+in each unresolved box and retain only ordered children.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$a$ & Boxes tested & Unresolved\\
+\midrule
+8 & 1,716 & 30\\
+16 & 770 & 14\\
+32 & 342 & 7\\
+64 & 156 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appendix~\ref{app:boxes} gives the complete calculation in integer
+arithmetic. Thus the only other possibility before complementation
+is $x=5\mathbf1/8$.
+
+\smallskip\noindent\textit{The possible bases.}
+For $x=3\mathbf1/8$, each admissible row has size four.
+Among the $21$ pairs rounded up, each row rules out the three pairs
+in its complement. Equality forces these complements to be the
+Fano triples, giving $B=D$. Undoing complementation also permits
+$x=5\mathbf1/8$.
+
+For $x=\mathbf1/2$, round up any three positions.
+Rows of size one or seven rule out none of the $35$ choices.
+A triple rules out itself and the four triples disjoint from it.
+A row of size five rules out the five triples containing its omitted
+pair. Hence all rows have size three or five and their lists of
+excluded triples partition all $35$ choices. Two triple rows must
+meet exactly once. Indeed disjoint triples rule out one another,
+and if their union has size at most four, both rule out a triple
+outside their union. Omitted pairs must be disjoint. Each triple
+must meet each omitted pair exactly once, since containing the pair
+or avoiding it would yield a common exclusion.
+
+With no omitted pairs the seven triples form $F$ by counting
+pairs. One omitted pair would require six triples, with at most two
+through either endpoint since their outside pairs must be disjoint.
+Two omitted pairs would require five triples, each determined
+uniquely by its two chosen endpoints, of which there are only four
+choices. Three omitted pairs leave a seventh point $p$ and four
+transversals, one choice from each pair, any two agreeing in
+exactly one coordinate. In this case $B$ is $D$ with $D_p$
+replaced by $F_p$; call this form $M$. Indeed, complementing
+every column except column $p$ produces three triples through $p$
+on the three pairs and four complementary transversals.
+These seven triples meet pairwise once and so form a Fano plane.
+
+\smallskip\noindent\textit{The remaining columns.}
+At any vertex of $P$ move one integral coordinate, of column $b$,
+inward from its bound and adjust $x$ using $B^{-1}b$ to preserve
+the equations. Stop at the first new bound. This gives a vertex,
+since the fractional columns still form an independent set.
+In fact if a fractional column reaches its bound, the corresponding
+coefficient in $B^{-1}b$ is nonzero, so that column can be replaced
+by $b$ in the basis. Simultaneous bounds would leave fewer than
+seven fractional coordinates and are therefore impossible.
+
+If a vertex has basis $F$, replacing one column preserves six
+columns of size three, forcing $F$ again. The row sums uniquely
+determine the missing column. Keeping the same basis is impossible
+because $x$ would be unchanged despite $b\ne0$. Thus all columns
+are copies of those of $F$. At this vertex the integral signs
+$2z_i-1$ have total contribution zero. Independence forces their
+sum within each column type to vanish, giving the first form.
+
+Suppose next that some vertex has basis $M$.
+Replacing a column of size four preserves the size-three column
+$F_p$ and five size-four columns, forcing $M$ again. Its row sums
+are five on the support of $F_p$ and three elsewhere, so the new
+column is uniquely determined. Replacing $F_p$ by another column
+of size three forces the same column by row parity. Replacing
+$F_p$ by a column of size four forces $D$ and hence $D_p$.
+Keeping the same basis is again impossible. Thus the only columns
+are $D_i$ with multiplicities $n_i$ and $F_p$ with multiplicity $m$.
+Write $d_i$ and $h$ for the sums of integral signs on these types.
+As the fractional coordinates are halves,
+\[
+    Dd+hF_p=0,\qquad d=he_p-(h/4)\mathbf1 .
+\]
+Consequently $4\mid h$, so $m$ is odd. The $n_i$ for $i\ne p$
+have a common parity opposite to that of $n_p$. If they are even
+we may take $w=1$, $u=e_p$ to obtain imbalance $\mathbf1$.
+If they are odd, $n_p>0$ and $m\ge3$, take $w=3$ and
+$u=-\mathbf1+3e_p$ to obtain $-\mathbf1$. Both contradict the
+hypothesis. This leaves exactly the third form.
+
+Finally suppose all bases have form $D$. A replacement gives back
+the same column by the row sums. Keeping the basis while moving
+a nonzero column $b$ forces the fractional coordinates to change
+between $3/8$ and $5/8$, hence $b=\mathbf1$. Such a coordinate
+must start at one when $x=3\mathbf1/8$ and at zero when $x=5\mathbf1/8$.
+A common column cannot enter a basis of type $D$. There is at most one such coordinate, since moving one reverses
+this requirement on any others. There must be one, because with
+only $D$ columns the sum of the row sizes would be even. The common
+column then cancels the entire fractional contribution in sign
+coordinates. Independence forces all $D_i$ multiplicities odd,
+giving the second form.
+
+\smallskip\noindent\textit{Uniformity.}
+In the first two forms, independence and constant row sums of $F,D$
+force uniform block sizes $N/3$ and $(N-1)/4$ respectively, both odd.
+In the third form $Dn+mF_p=N\mathbf1$ implies
+$n=((N-m)/4)\mathbf1+me_p$. Thus $n_p>0$, forcing $m=1$ and
+$(N-1)/4$ odd. The first two forms give both required constructions by Theorem~\ref{thm:six}.
+\end{proof}

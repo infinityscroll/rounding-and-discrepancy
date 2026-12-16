@@ -1,0 +1,8 @@
+Exact derivative comparisons against polynomial expansion 19
+n=17 p=4 full=95 clipped=9 fixed=9
+n=8 p=5 full=50 clipped=3 fixed=4
+Signed matrix cost 68/9 to 7 max row error 23/15
+Empty support, seven and eight fractions, zero costs, 521-bit denominator, ties
+Synthetic freeze threshold and projected move with dependent rows
+Rejected invalid inputs 10
+PASS

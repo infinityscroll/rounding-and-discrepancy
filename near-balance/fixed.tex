@@ -1,0 +1,195 @@
+\section{A common count on all edges}\label{sec:lower}
+
+We call a set of vertices a block of degree $d$ when every edge
+meets it in exactly $d$ vertices. Degrees add for disjoint blocks.
+The following form of the block method of \cite{ak} allows a choice
+of target counts. In particular the divisor need not be the same
+for every hypergraph.
+
+\begin{lemma}\label{lem:packet}
+Let $j\ge1$, $H=\lceil j^{j/2}\rceil$ and $D=2^j$.
+Let $I$ be a set of integers such that every $d\le H$, $d\ge1$,
+divides some member of $I$. In any $N$-uniform hypergraph with $j$
+edges there is a block of degree in $I$ provided
+\[
+ N\ge DH+H^3,\qquad I\subseteq[(D+H)H,N-(D+H)H].
+\]
+In particular it suffices that $N\ge10(D+H)^3$ and
+$I\subseteq[N/4,3N/4]$.
+\end{lemma}
+\begin{proof}
+Let $A$ list the distinct nonzero columns of the incidence matrix,
+with multiplicity vector $x$. There are fewer than $D$ columns.
+The vector $x/N$ belongs to the polytope
+$\{z\ge0:Az=\mathbf1\}$, which is bounded since every column is
+nonzero. At each vertex the columns on the positive support are
+linearly independent, since a dependence allows a two-sided
+perturbation. Select independent rows there. By Cramer's rule and
+Hadamard's inequality the least common denominator of this vertex is
+at most $H$. Multiplying by the denominator gives an integral block
+pattern of degree at most $H$.
+
+By Carath\'eodory's theorem $x$ is a nonnegative linear combination
+of at most $D$ such integral patterns. Round down the coefficients.
+The whole blocks can be realized on disjoint vertices, since their
+sum is coordinatewise at most $x$. The remainder has degree less than
+$DH$. At least $H$ whole blocks have the same degree $d$, since
+the total retained degree exceeds $H^3$ and there are at most $H$
+possible degrees.
+
+Set aside the blocks of this degree. From the others form packets
+of at most $d$ blocks whose degrees add to a multiple of $d$.
+As long as at least $d$ blocks remain, this is possible by taking
+$d+1$ partial sums modulo $d$, starting at zero. Discard the fewer
+than $d$ ungrouped blocks. Together with the initial remainder this
+loses less than $(D+H)H$ in degree. After division by $d$, there
+are at least $H$ individual ones and the other packet values are
+at most $H$. Their subset sums therefore contain all integers from
+zero to their total, by adding one packet at a time. Rescale and
+choose a multiple of $d$ in $I$.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:fixed}]
+Write $t=\lfloor r/(p-1)\rfloor$ and $q=Q(k,t)$.
+For any fixed $\epsilon>0$ and $q$ sufficiently large in terms
+of $r,\epsilon$, suppose
+$j\le(2-\epsilon)\log q/\log\log q$.
+Then $H<q$, $D<q$, and by \eqref{eq:lcm} we have
+$k>10(D+H)^3$. Every positive integer at most $H$ divides a
+member of $[k,k+t]$.
+Apply Lemma~\ref{lem:packet} repeatedly, giving the selected
+vertices a new color and removing them from every edge. Allow
+duplicate rows throughout. Before each of the first $p-1$ choices
+the remaining uniformity is at least $2k+t$, since $(p-1)t\le r$.
+Thus the same interval satisfies the size conditions each time.
+At least $k$ vertices per edge remain for the last color. The bounded
+values of $q$ are covered by the trivial lower bound one. In fact
+this proves a lower bound of $(2-o(1))\log q/\log\log q$ as
+$q$ tends to infinity for fixed $r$, uniformly in $p$.
+\end{proof}
+
+\section{Forcing exact equations with slack}\label{sec:upper}
+
+\begin{lemma}\label{lem:weight}
+For every $q\ge2$ there is a vector of positive integers
+$w=(w_1,\ldots,w_m)$ with $w_1=1$, $w_m=q$, $\sum_iw_i\le6q$,
+$m=O(F(q))$, whose real span is cut out by $m-1$ homogeneous
+linear equations with coefficients in $\{-1,0,1\}$.
+\end{lemma}
+\begin{proof}
+Let $b$ be the smallest power of two with $b\ge2$ and $b^b>q$.
+Then $b=O(F(q))$, by taking logarithms in
+$(b/2)^{b/2}\le q$ for $b>2$. Write $q=\sum_{i=0}^{l-1}d_i b^i$
+in base $b$ with $d_{l-1}>0$. Thus $l\le b$. Take the first
+$l-1$ columns of the Sylvester sign matrix of order $b$ and call
+the resulting matrix $U$. The recursion starting at $(1)$ and
+replacing $S$ by $\left(\begin{smallmatrix}S&S\\S&-S\end{smallmatrix}\right)$
+gives $U^TU=bI$. Introduce variables $x_0,\ldots,x_{l-1}$ and impose
+\[
+        y=U(x_0,\ldots,x_{l-2})^T,\qquad
+        (x_1,\ldots,x_{l-1})^T=U^Ty.
+\]
+Omit the two systems and $y$ if $l=1$. It follows that
+$x_i=b^i x_0$ for every $i$. Complete the equations with
+\[
+    z_j=\sum_{i:\ d_i\ge j} x_i\quad(1\le j\le \max_i d_i),
+    \qquad z=\sum_j z_j.
+\]
+Thus $z=qx_0$ and all variables are uniquely determined by $x_0$.
+Normalize $x_0=1$, reverse the signs of any negative coordinates
+in the system and delete any zero coordinates. The surviving
+solutions still form a line, by extending a solution by zeros.
+Arrange $x_0$ first and $z$ last, and retain independent equations.
+The $x_i$ sum to at most $2q$. The absolute sum of the $y$ entries
+is at most $b\sum_{i<l-1}b^i\le2q$. The last two groups contribute
+$q$ each. There are at most $3b$ variables.
+\end{proof}
+
+A type consists of $M$ disjoint copies of a set of a specified
+size. Copies of different types are also disjoint. An alternative
+of size $z\le N$ can be turned into an edge by adding $N-z$ new
+vertices. When we compare alternatives of equal size, we use
+\emph{the same} padding for every member of that family. In any
+feasible coloring with $N=pk+r$, counts of any one color on two
+such alternatives differ by at most $r$.
+
+\begin{lemma}\label{lem:matching}
+Let $M\ge2$ be a power of two. Suppose we have $m$ types of sizes
+$w'_1,\ldots,w'_m$ with $M\sum_i w'_i/2\le N$. There is a family
+of $O(M^2m)$ edges of size $N$ such that in any feasible $p$-coloring
+at most $4r^2$ copies in total differ in their vector of color counts
+from a most frequent vector of their type. For two colors at most
+$2r^2$ copies differ from a most frequent red count.
+\end{lemma}
+\begin{proof}
+Identify the indices with the binary vector space of order $M$.
+Each nonzero translation pairs the indices, and the $M-1$ pairings
+partition the unordered pairs. Fix one pairing. Choose one copy
+from each pair for each type, using $mM/2$ pairwise independent
+fair bits, and pad all these alternatives as one family.
+To use only $O(mM)$ choices take all inputs to the smallest binary
+vector space with at least $mM/2$ distinct nonzero linear forms.
+Use different forms for the different bits.
+
+Let $X$ be the count vector of the resulting random edge. Then
+$\mathbb E\|X-\mathbb EX\|_2^2\le\mathbb E\|X-k\mathbf1\|_2^2
+\le r^2$, since the nonnegative surpluses sum to $r$. By pairwise
+independence the variance on the left is the sum of a quarter
+of the squared distances within the pairs. Distinct count vectors
+for equal-sized copies have squared distance at least two, so
+at most $2r^2$ pairs disagree. For red counts alone the variance
+is at most $r^2/4$ by comparison with the midpoint of $[k,k+r]$,
+so at most $r^2$ pairs disagree.
+
+A type with frequency list $(n_i)$ has
+$(M^2-\sum_i n_i^2)/2\ge M(M-\max_i n_i)/2$ unequal pairs.
+Sum over types and use all $M-1$ pairings to obtain the claimed
+bounds. The number of edges is $O(M^2m)$.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:fixed}]
+Let $s=r+1$, $t=\lfloor r/(p-1)\rfloor$ and $q=Q(k,t)$.
+Choose a power of two $M>16s^2$ and put $T=8M$, $L=Tq$.
+We may assume $k\ge 4L+r$. Otherwise $k$ is bounded in terms
+of $r$ by \eqref{eq:lcm}. In that case take all $b$-subsets of
+a $(2b-1)$-set, $b=k+r+1$, with common padding of size
+$(p-1)k-1$. Some color has fewer than $k$ vertices in the padding.
+It must occur on every $b$-subset, so at least $b$ vertices have
+that color. The resulting monochromatic $b$-subset exceeds the
+allowance $k+r$. This costs only $O_r(1)$ edges.
+
+Write $k=cL+d$, $0\le d<L$. In fact $d>0$ and $L-d>t$ since
+$[k,k+t]$ contains no multiple of $q$. Set
+\[
+    a=pc+p-1,\qquad
+    N-aL=d+r-(p-1)(L-d)<d.
+\]
+Use Lemma~\ref{lem:weight}. Make $M$ copies of each type with
+sizes $aw_i$, as well as $2T$ further copies of size $aq$ in
+batches of $M$. Apply Lemma~\ref{lem:matching} to the original
+types together and to each batch separately. The size condition
+holds since $aL\le N+pL\le5N/4$ and $3Maq=3aL/8$.
+
+For each signed equation, compare the union of $s$ copies of each
+type on the positive side with the analogous union on the negative
+side. Use the same $s$ indices throughout and include all choices
+of those indices. The sizes agree and are at most $6saq\le N$.
+There are $s$ indices on which all types have their most frequent
+vectors. Hence for each color the difference at those indices is
+at once a multiple of $s$ and at most $r$ in absolute value.
+It is zero. For color $i$ the most frequent counts across types
+therefore equal $x_iw$ for an integer $x_i$, and $\sum_i x_i=a$
+by the first type. Compare each further batch with the last type
+in the same way. There are at most $8r^2$ exceptional indices
+between them, so each batch has most frequent vector $(qx_i)_i$.
+
+Finally use all $T$-subsets of the $2T$ further copies. For each,
+adjust the union from size $aL$ to size $N$ by adding or deleting
+arbitrary vertices, with the choices fixed before coloring.
+At least $T$ copies have the required vector since each batch
+has a strict majority. Some $x_i\le c$, as $a=p(c+1)-1$.
+On a union of $T$ such copies this color has at most $cL$ vertices.
+Fewer than $d$ can be added, leaving fewer than $k$. The comparisons
+use $O_r(m)$ edges, and all remaining costs are bounded in terms
+of $r$. This proves the upper bound uniformly in $p$.
+\end{proof}

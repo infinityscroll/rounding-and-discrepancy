@@ -1,0 +1,57 @@
+\section{Reading the bounds from one integer}\label{sec:single}
+
+The minimizations in Theorems~\ref{thm:vertices} and~\ref{thm:profile}
+can both be removed at the precision of our estimates.
+Let $0\le H<k$, $d=r+2H+1$, and let $b_*$ be the unique multiple
+of $d$ among the $d$ consecutive integers in $I_H$. Put
+\[
+   a=\operatorname{dist}(b_*,I_0),\qquad
+   s=\min\{j\ge1:j\nmid b_*\}.
+\]
+Thus $0\le a\le H$. For $h<a$ we have $q_h\le d$, and for
+$a\le h\le H$,
+\begin{equation}\label{eq:single}
+             s\le q_h\le ds .
+\end{equation}
+Indeed every integer below $s$ divides $b_*$. No multiple of $ds$
+lies in $I_H$, since it would have to be $b_*$.
+For $d,s\ge2$ we have $F(ds)\le F(d)+F(s)$ by comparing denominators.
+For $d=1$ the bounds in \eqref{eq:single} agree.
+
+\begin{corollary}\label{cor:single}
+For $u>r$, take $B,H$ from Theorem~\ref{thm:vertices}. Then
+\[
+        D_r(N,N+u)\asymp_r
+         \max\left\{B,\min\left\{F(s),\frac{B^{r+1}}{a^r}\right\}\right\}.
+\]
+For the unrestricted problem take $H=\min(k-1,(r+1)^2)$ instead.
+Uniformly in $k,r$, we have
+\[
+ \log m_k(N)=
+ \max\big\{ND((r+2)/N),\min\{\log F(s),J_{a-1}\}\big\}
+       +O(\log(r+2)).
+\]
+In both formulas omit the second member of the inner minimum if $a=0$.
+\end{corollary}
+\begin{proof}
+For the first formula $F(d)=O_r(B)$ when $d\ge2$, and
+$A_H\asymp_r B$ since $H=\min(B,\lfloor k/8\rfloor)$ and $B\le N$.
+Among $h<a$ the smallest possible $A_h$ is $A_{a-1}$, attained
+with $F(q_h)=O_r(B)$. Among $h\ge a$, the arithmetic term is
+at least $F(s)$ and choosing $H$ costs $O_r(B+F(s))$.
+This proves the first formula. For the second use the same two
+ranges with $J_h$ in place of $\log A_h$. Now $d=O((r+2)^2)$,
+and $J_H\le\max\{1/2,ND((r+2)/N)\}$ by the endpoint estimates in
+Section~\ref{sec:profile}. Taking logarithms in
+Theorem~\ref{thm:profile} yields the result.
+\end{proof}
+
+For fixed slack and unrestricted vertices we can simply take $H=0$
+in \eqref{eq:single}. In particular, for $r=1$ take $b_*$ to be
+the even one of $k,k+1$. Then
+\[
+                 m_k(2k+1)\asymp m_{b_*}(2b_*).
+\]
+The unrestricted odd problem has the same order as the exact
+bisection problem at this adjacent even size. A restriction on the
+number of vertices can change the order, as in Section~\ref{sec:vertices}.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What two choices cost • A seven-action game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#132c2a;font:16px/1.51 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:38px 34px 28px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:18px}header,footer{font-size:.78rem;color:#40635f;border-bottom:1px solid #b5c8c1;padding-bottom:14px;letter-spacing:.075em}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0;line-height:1.08}h1{font-size:clamp(2.25rem,5.6vw,4.5rem);margin:25px 0 12px;letter-spacing:-.045em}h2{font-size:1.7rem;margin:0 0 12px}p{margin:9px 0 16px}a{color:#195e59}button,input{font:inherit}button{background:white;color:#214541;cursor:pointer;border:1px solid #adc4bb;border-radius:6px;padding:8px 13px;min-height:42px}button[aria-pressed=true]{background:#18564f;color:white;border-color:#18564f}button:hover{box-shadow:0 0 0 2px #8bbcb3}button:focus-visible,input:focus-visible{outline:3px solid #ab6124;outline-offset:2px}.intro{font-size:1.08rem;max-width:830px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;margin:26px 0 20px}.board,aside{padding:22px 24px;border:1px solid #cfd8ce;background:#fffef9;border-radius:12px}aside{background:#edf2eb}.note,.explain{color:#3e5a55;font-size:.9rem}.modes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:12px 0 4px}select{color:inherit;background:white;margin-left:5px;padding:6px 12px;font:inherit;border:1px solid #89a59d;border-radius:4px}input{accent-color:#18564f;width:100%;margin:12px 0}table{width:100%;border-spacing:3px;table-layout:fixed;font-size:.9rem;text-align:center;font-variant-numeric:tabular-nums}th:last-child{width:17%}th:first-child{width:12%}th{font-weight:550}td,th{height:31px;border-radius:4px}td{background:#f1f0e9;color:#91a098}td.one{color:#214c47;background:#cee3da}.selected,td.chosen{box-shadow:inset 0 0 0 2px #1e736a}tr.best td.one,tr.best th{background:#f7d1aa;color:#5f320a}tr.best th:last-child{background:#8e430e;color:#fff}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #b5c8c1;padding:13px 0 7px;margin-top:14px}.metrics strong{display:block;font:2.65rem/1.2 Georgia,serif}.metrics>div:last-child strong{color:#873e0b}.detail{border-left:3px solid #b7703e;padding-left:13px;margin:18px 0;min-height:72px}.proof{font-size:.96rem}.muted{opacity:.55}footer{letter-spacing:0;border-top:1px solid #b5c8c1;border-bottom:0;padding-top:13px} [hidden]{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:14px}main{padding:20px 14px}.board,aside{padding:17px 12px}table{border-spacing:2px}header{font-size:.68rem}.intro{font-size:1rem}.controls{gap:9px}.detail{min-height:0}footer{flex-wrap:wrap}}
+</style></head>
+<body><main><header><b>FINITE GAMES &nbsp; / &nbsp; 01</b><span>PROPOSITION 7.5 &nbsp; · &nbsp; INTERACTIVE EXAMPLE</span></header>
+<h1>What two choices cost</h1>
+<p class="intro">You choose how often to play each column. Your opponent sees those probabilities and chooses a row. A 1 costs you one point. A 0 costs nothing. Try to keep your expected loss as low as possible.</p>
+<div class="layout"><section class="board"><h2>The seven replies</h2>
+<div class="note">Green outlines show your choices. Orange marks a best reply. The last column gives expected loss.</div>
+<table aria-label="Seven by seven loss matrix with expected loss per row"><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table>
+<p class="explain">Each column is a point of the Fano plane. Each row is a line through three points. Any two points share exactly one line.</p>
+</section><aside>
+<h2>Choose a strategy</h2>
+<div class="modes"><button id="pair" aria-pressed="true">Two choices</button><button id="all" aria-pressed="false">All seven equally</button></div>
+<div id="custom"><div class="controls"><label>First <select id="first" aria-label="First choice"></select></label><label>Second <select id="second" aria-label="Second choice"></select></label></div>
+<input type="range" min="0" max="100" value="50" id="mix" aria-label="Probability of first choice">
+<div class="line note"><span id="p1"></span><span id="p2"></span></div></div>
+<div aria-live="polite"><div class="metrics"><div>Worst loss<strong id="loss"></strong></div><div>Extra loss<strong id="extra"></strong></div></div>
+<div class="detail" id="reason"></div></div>
+<div class="proof"><b>Why 3/7 is the best possible</b>
+<p>Every column has three ones. Average the losses over all seven rows and you always get 3/7. Some row must be at least that high. Playing all columns equally makes every row exactly 3/7.</p></div>
+</aside></div>
+<p class="note">This example proves the lower bound. The proof on page 18 shows why no seven-by-seven matrix with entries between zero and one can make the two-choice penalty larger than 4/7.</p>
+<footer><a href="output/pdf/multicover.pdf#page=18">Read the proof</a><a href="checks/projective.py">Inspect the exact checker</a><span>Works offline · No data collected</span></footer>
+</main>
+<script>
+const A=[[0,0,0,0,1,1,1],[0,1,0,1,1,0,0],[0,0,1,1,0,0,1],[0,1,1,0,0,1,0],[1,1,0,0,0,0,1],[1,0,0,1,0,1,0],[1,0,1,0,1,0,0]];
+const by=id=>document.getElementById(id),names='ABCDEFG',ids=Array.from(names);
+let allMode=false;
+for(const id of ['first','second'])by(id).innerHTML=ids.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
+by('first').value='0';by('second').value='1';
+function score(a,b,t,uniform){
+ const weights=ids.map((_,i)=>uniform?1:(i===a?t:0)+(i===b?100-t:0));
+ const values=A.map(row=>row.reduce((s,v,i)=>s+v*weights[i],0));
+ return {weights,values,best:uniform?0:A.findIndex(row=>row[a]&&row[b])};
+}
+function draw(){
+ const a=Number(by('first').value),b=Number(by('second').value),t=Number(by('mix').value);
+ const {weights,values,best}=score(a,b,t,allMode);
+ by('custom').hidden=allMode;
+ by('all').setAttribute('aria-pressed',String(allMode));by('pair').setAttribute('aria-pressed',String(!allMode));
+ by('p1').textContent=names[a]+'  '+t+'%';by('p2').textContent=names[b]+'  '+(100-t)+'%';
+ by('headers').innerHTML='<th>Row</th>'+ids.map((v,i)=>'<th scope="col" class="'+(weights[i]?'selected':'')+'">'+v+'</th>').join('')+'<th>Loss</th>';
+ by('rows').innerHTML=A.map((row,i)=>'<tr class="'+(best===i?'best':'')+'"><th scope="row">'+(i+1)+'</th>'+row.map((v,j)=>'<td class="'+(v?'one ':'')+(weights[j]?'chosen':'')+'">'+v+'</td>').join('')+'<th>'+(allMode?'3/7':(values[i]/100).toFixed(2))+'</th></tr>').join('');
+ by('loss').textContent=allMode?'3/7':'1';by('extra').textContent=allMode?'0':'4/7';
+ by('reason').textContent=allMode?'Every reply costs 3/7. The highlighted row is one of seven equally good replies.':a===b?'Both selections are '+names[a]+'. Row '+(best+1)+' hits it with certainty.':'Row '+(best+1)+' has a 1 under both '+names[a]+' and '+names[b]+'. Changing the mix can’t lower the loss. You pay 1 instead of 3/7.';
+}
+by('all').onclick=()=>{allMode=true;draw()};by('pair').onclick=()=>{allMode=false;draw()};
+for (const id of ['first','second','mix'])by(id).oninput=draw;
+draw();
+</script></body></html>

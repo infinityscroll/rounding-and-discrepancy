@@ -1,0 +1,117 @@
+\section{An exact threshold for half the odd residue classes}\label{sec:six}
+
+The preceding bounds hide constants even for slack one. Here is a
+sharp threshold for six of the twelve odd residue classes modulo 24. The lower bound
+allows different sizes on different edges.
+
+\begin{theorem}\label{thm:six}
+Any family of at most six sets of odd cardinality can be colored
+so that the two counts differ by one on every set.
+Consequently $m_k(N)=7$ for $N=2k+1$ satisfying
+$N\equiv3\pmod6$ or $N\equiv5\pmod8$.
+\end{theorem}
+\begin{proof}
+For the upper bound replace each point of the Fano plane by an odd
+number $(2k+1)/3$ of vertices and take the seven lines as unions of
+these blocks. If $v$ is the vector of block imbalances and $C$ the
+line-point matrix, then
+\[
+    \|Cv\|_2^2=2\|v\|_2^2+\left(\sum_i v_i\right)^2\ge15,
+\]
+since each point is on three lines, each pair is on one, and each
+$v_i$ is odd. Thus the seven line imbalances cannot all be signs.
+
+For $N\equiv5\pmod8$, use odd blocks of size $(N-1)/4$, take
+the complements of the seven lines in the point set and add one
+common vertex to every edge. Let $C'$ be the complement incidence
+matrix, $v$ the new block imbalances, $S=\sum_i v_i$, and $z=\pm1$
+the sign of the common vertex. Each point occurs four times and
+each pair twice. Thus
+\[
+ \|C'v+z\mathbf1\|_2^2
+   =2\|v\|_2^2+2S^2+8zS+7
+   =2\|v\|_2^2+2(S+2z)^2-1\ge15,
+\]
+again ruling out balance on all seven edges.
+
+For the lower bound let $A$ be the incidence matrix with one row per
+set. Take a vertex of $Az=A\mathbf1/2$, $0\le z\le\mathbf1$.
+The columns on fractional coordinates are independent. Denote
+those coordinates in decreasing order by $1>x_1\ge\cdots\ge x_s>0$,
+where $s\le6$. The argument below also applies to seven rows
+whenever $s\le6$. Retain the integral coordinates. Each row has sum
+in $\Z+1/2$ on the fractional coordinates. It suffices to round them
+to zero or one with absolute error strictly below $3/2$ on every row.
+
+If all $x_i=1/2$ and $s=5,6$, choose $\lfloor s/2\rfloor$ coordinates
+uniformly to round up. Rows using one or five of these $s$ positions
+always round correctly. A specified triple fails with probability
+$1/10$. The union bound suffices. Exactly five halves among six
+coordinates would force the remaining column to be zero.
+
+Let $j$ be the least nonnegative integer with $\sum_{i>j}x_i<3/2$.
+Rounding up exactly the first $j$ works unless
+$\sum_{i\le j}(1-x_i)\ge3/2$. In that case
+\[
+       \frac{3}{2(s-j+1)}\le x_j\le 1-\frac{3}{2j}.
+\]
+This leaves $s=5$ with all halves, already treated, or $s=6$ and
+$j=3,4$. In the latter case we may complement all coordinates
+and reverse their order if $j=4$. Indeed, the first three new entries
+sum to $3-(x_4+x_5+x_6)\le3/2$ and the last four to
+$4-\sum_{i\le4}x_i\ge3/2$. This preserves the rounding problem
+and gives, in either case,
+\[
+  U=x_1+x_2+x_3\le3/2,\quad V=x_3+x_4+x_5+x_6\ge3/2,\quad
+  3/8\le b=x_3\le1/2 .
+\]
+
+Try rounding up just $1,2$. The upward error is at most $2(1-b)<3/2$.
+A row using either of these two positions has downward error at most
+$V+x_1-1\le 1/2+2b\le3/2$, with strict inequality at $b=1/2$
+since $V<2$. Any three of the last four entries sum to less than
+$3/2$, since the cases with at least five halves are excluded.
+Failure therefore requires $V=3/2$.
+If $b=1/2$, the top three are halves and $x_4+x_5+x_6=1$.
+For $x_4=1/2$ the last two must occur together in every row.
+For $x_4<1/2$ the last three must occur together, since no proper
+nonempty subset of them sums to a multiple of $1/2$.
+Both possibilities contradict independence.
+
+Now $b<1/2$. Round up the first three. Downward error is at most
+$3b<3/2$ and selecting only two of the first three gives upward
+error below $3/2$. Failure requires $U=3/2$ or $U+x_6=3/2$,
+since $U+x_6\ge3b+x_6\ge V=3/2$. The second equality forces
+$x_1=\cdots=x_5=b$.
+
+If $U=3/2$, the total is $3-b$, strictly between $5/2$ and $3$.
+Any five sum to at most $3-b-x_6\le3/2+2b<5/2$.
+Thus the only possible row sums are $1/2$ and $3/2$.
+Round up just $2,3$. Their sum exceeds $1/2$, so a failure must
+be a row of weight $3/2$ avoiding both. The four other positions
+together weigh strictly between $3/2$ and $2$ because
+$2b\le x_2+b\le(3/2+b)/2<1$. No pair among them weighs $3/2$.
+A triple weighing $3/2$ would force
+$x_1+x_4+x_5\ge3/2=x_1+x_2+x_3$, so $x_2=\cdots=x_5=b$.
+
+The two unresolved vectors are therefore
+\[
+    (b,b,b,b,b,3/2-3b),\qquad
+    (3/2-2b,b,b,b,b,3/2-3b).
+\]
+For $3/8<b<1/2$ each row sum has the form $3u/2+vb$, with
+$u$ the number of displayed special entries selected.
+For even $u$ one has $|v|\le5$, and none of $b,2b,\ldots,5b$
+is in $\Z+1/2$. For odd $u$ one has $|v|\le3$, and none of
+$b,2b,3b$ is integral. Every admissible row must therefore have
+$v=0$, giving a nonzero kernel vector formed by the coefficients
+of $b$. This contradicts independence.
+
+At $b=3/8$ the first vector requires only four-element rows.
+Round up two random positions. Each row fails with probability
+$1/15$. For the second vector round up the heavy entry $6/8$ and
+two random light entries. Four light entries always pass, and a
+row of the heavy entry and two light ones fails with probability
+$1/10$. These are all possible rows, so the union bound finishes
+both cases.
+\end{proof}

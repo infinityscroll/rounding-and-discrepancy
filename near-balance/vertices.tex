@@ -1,0 +1,195 @@
+\section{A prescribed number of vertices}\label{sec:vertices}
+
+Write $D_r(N,n)$ for the minimum with the additional requirement that
+the vertex set be $[n]$, allowing isolated vertices. Set the minimum
+to infinity if no obstruction exists. At $r=0,1$ this gives the
+parameter $d(N,n)$ of Gerbner and Vizer \cite{gv} for even and odd $N$,
+respectively. Throughout this section $N=2k+r$ and $k\ge1$.
+For $0\le h<k$ put
+\[
+ I_h=[k-h,k+r+h]\cap\mathbb Z,\qquad
+ q_h=\min\{d\ge1:d\nmid b\text{ for all }b\in I_h\}.
+\]
+Here the wider intervals enter even though the required tolerance
+is still $r$.
+
+\begin{theorem}\label{thm:vertices}
+Fix $r\ge0$ and write $n=N+u$, $u\ge0$.
+If $u\le r$ then $D_r(N,n)=\infty$. Otherwise put
+\[
+ B=\lceil N/u\rceil,\qquad H=\min\{B,\lfloor k/8\rfloor\},
+ \qquad A_h=\frac{B^{r+1}}{(1+h)^r}.
+\]
+Then
+\[
+ D_r(N,N+u)\asymp_r
+ \min_{0\le h\le H}\max\{F(q_h),A_h\},
+\]
+where $h$ ranges over integers. The comparison is uniform in $k,u$.
+\end{theorem}
+
+In particular, any fixed positive proportional excess of vertices
+suffices for the order in Theorem~\ref{thm:fixed}. For even $N$ and
+$r=0$ the expression simplifies to $\max\{F(q_0),B\}$.
+For $r\ge1$ the additional intervals cannot simply be dropped.
+Take $k=L+1$, where $L$ is a multiple of every integer through
+$X\ge r+2$. Then $q_0=r+2$ but $q_1>X$. If $B$ grows with $X$
+and $B^{r+1}\le F(X)$, the minimum occurs at $h=0$, giving
+$D_r(N,N+u)\asymp_r B^{r+1}$ even though the unrestricted
+minimum stays bounded.
+
+\begin{proof}
+If $u\le r$, use $k+u$ red and $k+r$ blue vertices.
+Deleting any $u$ vertices leaves at least $k$ of each color.
+If $u>r$, the complete $N$-uniform hypergraph on $N+r+1$ vertices
+is an obstruction, since one color has at most $k+r$ vertices
+and we can delete $r+1$ vertices to leave fewer than $k$ of it.
+Thus for bounded $N$ the result follows by adjusting constants, even
+when $u$ is arbitrarily large. We assume $N$ sufficiently large in
+terms of $r$.
+
+\paragraph{Lower bounds.}
+If $j$ edges have at least $k$ common vertices, color $k$ of them
+red and all other vertices blue. As the union of the complements
+has size at most $ju$, any obstruction needs $j\gg B$ edges.
+Theorem~\ref{thm:fixed} also gives $j\gg_r F(q_0)$. We claim
+\begin{equation}\label{eq:alter}
+ j\gg_r \min\{F(q_h),A_h\}\qquad(0\le h\le H).
+\end{equation}
+If $u>N$ then $B=1$ and the claim is trivial. Otherwise suppose $j<c_r\min\{F(q_h),A_h\}$ for a sufficiently small
+constant $c_r>0$. With $L=\lceil j^{j/2}\rceil$ we have
+$L<q_h$ and $10(2^j+L)^3\le N$. Indeed,
+$j\log(2j)=O(c_r\log q_h)$ when $c_r\le1$, and $q_h\le N+1$.
+Since $I_h\subseteq[N/4,3N/4]$, Lemma~\ref{lem:packet} gives a
+coloring with the same red count $b\in I_h$ on every edge.
+If $b\in I_0$, we are done. Otherwise interchange colors if needed to get $b=k-a$,
+where $1\le a\le h$.
+
+Independently mark each blue vertex with probability
+$p=4(a+r)/N\le1$. For each marked $(r+1)$-set contained in an edge
+complement, erase one of its marks. Since there are at least $N/2$
+blue vertices, the expected number of remaining marks is at least
+\[
+  2(a+r)-j\binom{u}{r+1}p^{r+1}\ge a+r.
+\]
+For the inequality use $u/N\le2/B$, $a+r\le(r+1)(h+1)$
+and $j<c_r A_h$.
+Choose $a+r$ surviving marks and recolor those vertices red.
+Every edge gains between $a$ and $a+r$ red vertices, as required.
+
+To combine the bounds, note that $F(q_h)$ is nondecreasing and
+$A_h$ is nonincreasing. At the first $h$ with $F(q_h)\ge A_h$,
+use the bound for $F(q_0)$ if $h=0$. Otherwise the minimum in the
+theorem is at most $A_{h-1}\le2^r A_h$, so use \eqref{eq:alter}
+at $h$. If no such $h$ exists, the minimum is $A_H=O_r(B)$, since
+$B\le N$.
+
+\paragraph{Conventions for the constructions.}
+Let $s=r+1$. Fix a power of two $M>2r^2+2s$.
+Blocks of vertices used as copies are pairwise disjoint.
+A family of alternatives, each of size $z$, is compared by
+adjoining the same $N-z$ vertices to each alternative to form
+edges. For $z\le N$ this is possible whenever their union has size at most
+$u$, by taking the extra vertices outside that union. These extra
+vertices may be reused in other comparisons. In any coloring with
+red counts in $I_0$, two alternatives then differ in red count by
+at most $r$.
+
+We use Lemma~\ref{lem:matching} on several types of blocks, each
+with $M$ copies. In every application the union of these copies
+has size at most $\min(u,N)$. Its tests therefore fit on $[n]$,
+using the same extra vertices outside the union for the choices
+in each test family. Under a feasible coloring there is a modal
+red count per type, with at most $2r^2$ exceptional copies in total.
+In particular at least $2s$ indices are simultaneously modal
+across all types.
+
+\paragraph{Construction for $B\le N^{1/4}$.}
+Fix any $0\le h\le H$ and put $q=q_h$. Since every integer less
+than $q$ divides some member of $I_h$,
+$\operatorname{lcm}(1,\ldots,q-1)$ divides the product of its
+members. Hence $q=O_r((h+1)\log N)$.
+Let $J=100MB$ and choose a positive odd $a$ nearest to $N/(Jq)$.
+Write $t=aq$ and $\Delta=|N-Jt|$. Since no multiple of $2q$ lies
+in $[N-r-2h,N+r+2h]$, and $N$ and $r$ have the same parity,
+\begin{equation}\label{eq:slack}
+ \Delta\le Jq-r-2h-2.
+\end{equation}
+Indeed, the distance to the nearest even multiple of $Jq$ is
+$Jq-\Delta$. Also $Jq=O_r(B^2\log N)=o(N/B)$, so that
+$t\le 2N/J$ and
+\[
+ (J+r+6M)t\le N+\Delta+(r+6M)2N/J\le N+u.
+\]
+
+Take the weights $v_i$ of Lemma~\ref{lem:weight}, with $v_1=1$
+and $v_m=q$, and $M$ copies per type of size $av_i$.
+They occupy at most $6Mt$ vertices. Apply the matching tests.
+For each signed equation compare its positive side with its
+negative side, taking $s$ copies per participating type and using
+the same $s$ indices throughout. Include every choice of the
+indices. The sides have equal size by the weight equation.
+At simultaneously modal indices the red counts differ by a multiple
+of $s$ of absolute value at most $r$, so they agree.
+Thus the modal red counts form a vector $xv$ for some integer $x$.
+A modal block of the last type has size $t$ and red count $xq$.
+Its signed imbalance is $q(2x-a)$, of magnitude at least $q$.
+
+Use external blocks of size $t$ disjoint from those copies.
+Within each batch of external blocks, take every subset of size
+$1\le i\le s$ and compare its union with all unions of $i$ copies
+of the last type. Use separate padding for each fixed external subset. The union used in each comparison has size
+at most $(M+s)t\le u$.
+If $e$ denotes the red count of an external block minus $xq$,
+the sum of the errors on each tested subset lies in $[-r,r]$.
+No batch has $r+1$ positive errors, since these would sum to at
+least $r+1$. Hence the set of all positive errors in each batch is
+tested if nonempty, and their sum is at most $r$. Likewise the negative errors sum to at
+least $-r$.
+
+If $h<r$, take one batch of $J+r$ external blocks and use every
+$J$-subset of them for the final edges. One such subset avoids
+all errors opposed to the sign of $2x-a$, and its union has
+absolute imbalance at least $Jq$.
+If $h\ge r>0$, partition $J$ external blocks as evenly as possible
+into $\lfloor h/r\rfloor$ nonempty batches. Their full union has
+absolute imbalance at least $Jq-2h$. For $r=0$ use one batch of
+$J$ blocks, all errors being zero. In each case form the final
+edges by adding or deleting $\Delta$ arbitrary vertices from each
+specified union to obtain size $N$, fixing the choices before
+coloring. By \eqref{eq:slack} at least one such edge still has
+absolute imbalance at least $r+2$, a contradiction.
+
+There are $O_r(F(q))$ edges for the matching tests and the
+equations, retaining only independent equations. For $h<r$ the
+batch tests cost $O_r(J^{r+1})$ edges and there are
+$\binom{J+r}{r}$ final edges. For $h\ge r>0$ the batch tests cost
+$O_r((h+1)(J/(h+1))^{r+1})$ edges, and for $r=0$ they cost $O(J)$.
+In all cases the total is $O_r(F(q_h)+A_h)$.
+
+\paragraph{Construction for $B>N^{1/4}$.}
+Here $u=o(N)$ and it suffices to use $O_r(B)$ edges.
+For $u<64Ms$, partition the vertices into groups of size $3u$
+with a possible smaller remainder. Use the complements of all
+$u$-subsets within each full group. A feasible coloring must have
+at least $k$ vertices of each color. Thus some full group has
+$u$ vertices of the globally less frequent color, since otherwise
+that color has at most $n/3+3u<k$ vertices. Deleting those $u$
+leaves at most $\lfloor(N-u)/2\rfloor<k$ of that color. The
+number of edges is $O_r(B)$ because $u$ is bounded.
+
+Otherwise take the largest power of two $t\le u/(8M)$.
+Use $M$ copies of every size $1,2,4,\ldots,t$, occupying less
+than $2Mt$ vertices, and apply the matching tests. For each two
+successive sizes compare all choices of $2s$ copies of the smaller
+size with $s$ of the larger. The modal red counts must double
+by the same integer argument as before. Since the initial size is
+one, the modal copies of size $t$ are monochromatic in the same
+color. Compare each of $\lfloor N/t\rfloor$ disjoint external
+$t$-blocks with all copies of the last type. Each external block
+has at least $t-r$ vertices of that color. One final edge containing
+all external blocks has at least
+$(N-t)(1-r/t)>(N+r)/2$ of this color, since $t\ge4s$ and
+$t=o(N)$. All comparisons fit as above, and the number of edges is
+$O_r(\log N+N/t)=O_r(B)$. This completes the proof.
+\end{proof}

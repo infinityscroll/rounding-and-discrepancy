@@ -1,0 +1,286 @@
+\section{When the allowed imbalance grows}\label{sec:profile}
+
+A single interval of divisibility tests suffices for fixed $r$.
+When $r$ varies, a slightly wider interval can give a much stronger
+lower bound. We give a pointwise estimate whose upper and lower
+bounds differ by at most a polynomial in $r+2$, uniformly in $k$.
+All logarithms in this section are natural. Write $R=r+2$,
+$H_*=(r+1)^2$, and $f=m_k(N)$, where $N=2k+r$.
+
+For $\lambda>0$ and $x\ge0$ put
+\[
+ I(x,\lambda)=\lambda-x+x\log(x/\lambda),
+ \qquad I(0,\lambda)=\lambda .
+\]
+For an integer $h\ge0$ let $v_h=h+r+1$ and choose $\lambda_h$ by
+\[
+ \log\lambda_h=\frac{v_h\log v_h-h\log h}{v_h-h}-1,
+ \qquad J_h=I(h,\lambda_h)=I(v_h,\lambda_h),
+\]
+where $0\log0=0$. This choice equalizes the two tail exponents.
+For $0\le h<k$ define
+\[
+ q_h=\min\{d\ge1:\ d\nmid b\text{ for every integer }
+                         b\in[k-h,k+r+h]\}.
+\]
+In particular, $q_0$ uses the original interval of admissible red counts.
+
+\begin{theorem}\label{thm:profile}
+For $F(x)=1+\log x/\log\log(3x)$ put
+\begin{align*}
+ D(x)&=\tfrac12\bigl((1+x)\log(1+x)+(1-x)\log(1-x)\bigr),\\
+ \mathcal A(N,r)&=
+      \min_{0\le h\le\min(H_*,k-1)}\max\{F(q_h),\exp(J_h)\},\\
+ \mathcal P(N,r)&=\max\{\mathcal A(N,r),\exp(ND(R/N))\},
+\end{align*}
+where the minimum is over integers and $0\log 0=0$. Then for absolute constants $c,C>0$
+\[
+        c\,\mathcal P(N,r)\le f\le C R^C\mathcal P(N,r).
+\]
+\end{theorem}
+
+Corollary~\ref{cor:contrast} gives two different growth rates at the same $q_0$.
+
+\subsection{Two elementary estimates}
+The identity defining $\lambda_h$ writes $\log\lambda_h$ as the
+average of $\log x$ on $[h,v_h]$. In particular
+$h<\lambda_h<v_h$ and $\lambda_h\ge v_h/e$.
+For positive $\lambda\in[h,v_h]$ the smaller of the two endpoint exponents
+is maximized at their crossing, by monotonicity in $\lambda$.
+Translating both arguments of $I$ to the right by the same amount
+can only decrease $I$, since the derivative under translation is
+$1-x/\lambda+\log(x/\lambda)\le0$ for $x>0$.
+Hence $J_h$ is nonincreasing in $h$. Also
+$J_{H_*}\le (\lambda_{H_*}-H_*)^2/(2H_*)\le1/2$,
+using $\log(1+t)\ge t-t^2/2$ for $t\ge0$.
+
+For every $N$, a fair independent coloring makes a given edge bad
+with probability at most $2\exp(-ND(R/N))$, by the binomial
+Chernoff bound. The union bound proves the entropy lower bound.
+For the reverse bound in the small-$N$ regime, take a uniform
+$N$-subset of a set of $4N^2$ vertices. In any fixed coloring,
+at least half the vertices have the majority color. The probability
+of at least $N-k+1$ vertices of that color is minimized at exactly
+half. There the probability of exactly $N-k+1$ is at least
+\[
+ c_1\,2^{-N}\binom{N}{k-1}
+       \ \ge\ \frac{c_1}{N+1}\exp(-ND(R/N))
+\]
+for an absolute $c_1>0$. For the first inequality, the probability
+of any prescribed sequence of colors in ordered sampling without
+replacement is at least $2^{-N}(1-1/(2N))^N$.
+For the second, the mass at $k-1$ is maximal in the binomial law
+with success probability $(k-1)/N$, so is at least $1/(N+1)$.
+Taking $O(N^3\exp(ND(R/N)))$ independent edges and a union bound
+over all $2^{4N^2}$ colorings proves the required upper bound
+when $N<R^{100}$.
+
+In this range it remains to check the arithmetic lower bound.
+We have $f\ge r+1$. Indeed, for the incidence matrix $A$ of
+$j$ edges, take a vertex of $Ax=(N/2)\mathbf 1$,
+$0\le x\le\mathbf 1$, a polytope containing the constant half-vector.
+At most $j$ coordinates are fractional, by linear dependence.
+Rounding to nearest gives discrepancy at most $j$.
+As $q_h\le N$, this controls $F(q_h)=O(\log R)$.
+Take $h=\min(H_*,k-1)$. If $h=H_*$, then $J_h\le1/2$.
+Otherwise set $m=(N-1)/2$. The two endpoints are $k-1,k+r$.
+At their midpoint $m$, one of the exponents is at least $J_h$,
+by monotonicity on either side of the crossing. Hence
+\[
+  J_h\le I(k-1,m)+I(k+r,m)
+       =(N-1)D\bigl((r+1)/(N-1)\bigr)\le ND(R/N)
+\]
+since $D$ is increasing on $[0,1]$. This proves the claim.
+
+\subsection{Lower bound from the enlarged intervals}
+Assume henceforth that $N\ge R^{100}$. All the intervals through $h=H_*$ lie in $[N/4,3N/4]$.
+Moreover, uniformly over these $h$,
+\begin{equation}\label{eq:qprofile}
+    2^{q_h-2}\le\operatorname{lcm}(1,\ldots,q_h-1)
+       \le\prod_{i=-h}^{r+h}(k+i)\le N^{r+2h+1},
+       \qquad q_h=O(R^2\log N).
+\end{equation}
+This follows from \eqref{eq:lcm} applied to the enlarged interval.
+We will use $q_h\le 4R^2\log_2 N\le N^{1/8}$.
+The latter inequality holds at $N=R^{100}$ for $R\ge2$
+and $N^{1/8}/\log_2 N$ increases thereafter.
+Set $A_h=F(q_h)$ and $B_h=\exp(J_h)$. If the number $j$ of edges
+is less than $c_2 A_h$ for a sufficiently small absolute $c_2$,
+then $U=\lceil j^{j/2}\rceil<q_h$ and
+$10(2^j+U)^3\le N$. Indeed $F(x)\sim\log x/\log\log x$,
+so we can ensure both $2^j$ and $U$ are below $q_h$ by decreasing
+$c_2$, treating bounded $q_h$ vacuously. The size condition then
+follows from $80q_h^3\le 80N^{3/8}\le N$.
+Lemma~\ref{lem:packet} supplies a vertex set with a constant count in
+$[k-h,k+r+h]$ on every edge. This already proves $f\ge c_2 A_0$.
+
+Apply the same argument with $h+1$ for $0\le h<H_*$.
+If the count is outside the required interval, take the complement
+if necessary to make it $k-u$ for some $1\le u\le h+1$.
+Select each remaining vertex independently with probability
+$\lambda_{u-1}/(k+r+u)$ and add it to the set.
+On each edge the number added has mean $\lambda_{u-1}$.
+Failure requires at most $u-1$ or at least $u+r+1$ additions.
+The exponential moment of a binomial variable of mean $\lambda$
+is bounded by $\exp(\lambda(e^t-1))$ for every real $t$.
+Relax the upper event to at least $u+r=v_{u-1}$ additions.
+Optimizing at the thresholds $u-1$ and $u+r$ (taking $t\to-\infty$
+for the zero endpoint) therefore bounds failure by
+$2\exp(-J_{u-1})\le 2/B_h$ per edge. Consequently
+\[
+          f\ge c_3\max\left\{A_0,
+               \max_{0\le h<H_*}\min(A_{h+1},B_h)\right\}.
+\]
+The expression on the right without $c_3$ controls $\mathcal A$
+up to an absolute factor. Indeed $A_h$ is nondecreasing and $B_h$
+is nonincreasing. At the first index $i$ with $A_i\ge B_i$,
+use $A_0$ if $i=0$, and otherwise take the better of $i-1,i$
+in the minimum, obtaining $\min(B_{i-1},A_i)$.
+If there is no crossing, use $B_{H_*}\le e^{1/2}$.
+
+\subsection{A family of sampling tests}
+The main ingredient of the upper bound is a pair of tail estimates
+for sums sampled from an arbitrary signed integer population.
+The population in the application records how far each copy falls
+short of the most common red count. Integrality is essential.
+
+Let $M$ be the smallest power of two at least $100R^{10}$, and set
+$T=8M$, $P=T^4$. Fix $0\le h\le H_*$ and abbreviate
+$v=v_h$, $\lambda=\lambda_h$, $J=J_h$.
+For integers $z_1,\ldots,z_P\in[-r,r]$, write $S_b$ for the sum on
+a uniform $b$-subset of $[P]$ and $\mu=\mathbb E S_T$.
+
+\begin{lemma}\label{lem:profiletail}
+Suppose $\mu\le16R^3$. With probability bounds of the form
+$R^{-C}\exp(-J)$ for an absolute $C$, the following hold.
+\begin{itemize}
+\item If $\mu\le\lambda$, then $\Pr(S_T\le h)\ge R^{-C}\exp(-J)$.
+\item If $\mu>\lambda$, there is an integer $1\le b<T$ for which
+both $\Pr(S_b\le h)$ and $\Pr(S_b\ge v)$ are at least
+$R^{-C}\exp(-J)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For the first case put $b=T$ and increase entries of the
+population until their integer total is $\lfloor P\lambda/T\rfloor$.
+This can only decrease the expectation of $(h+1-S_b)_+$,
+where $x_+=\max(x,0)$. The raised entries need not be bounded by $r$. For the second case put
+$b=\lfloor T\lambda/\mu\rfloor$ and leave the population unchanged.
+In either case, writing $K$ for the resulting total and $p=K/P$,
+\[
+   b\ge 10R^7,\qquad 0\le\lambda-bp\le 16R^3/T,
+   \qquad 0<p<1.
+\]
+Here $\lambda\ge1/e$ and $v\le R^2$.
+
+For every convex function $G$, the expectation of $G(S_b)$
+at a fixed integer total is minimized by the population of $K$ ones
+and $P-K$ zeros. Indeed, if two entries differ by at least two,
+transfer one unit from the larger to the smaller. Condition on the
+chosen indices outside this pair. Only selection of exactly one
+member can matter, and the two possibilities have equal probability.
+Convexity gives the claim by iteration, since the sum of squares
+strictly decreases. This argument permits negative entries.
+
+For the resulting zero-one population let $X$ be the sampled sum.
+For $x=h,v$ the falling factorial formula gives
+\[
+ \Pr(X=x)=\frac{(b)_x(K)_x(P-K)_{b-x}}{x!\,(P)_b}
+     \ \ge\ c_4\,\frac{(bp)^x}{x!}\exp(-bp)
+     \ \ge\ R^{-C_1}\exp(-J)
+\]
+for absolute constants. Here $(n)_a=n(n-1)\cdots(n-a+1)$.
+For clarity, $K\ge P/(4T)$, $P-K\ge P/2$,
+$x^2/b+x^2/K+b^2/(P-K)=O(1)$ and $bp^2=O(1)$.
+Thus the numerator falling factorials lose only a constant factor
+from the corresponding powers, and $(1-p)^{b-x}\ge c_5 e^{-bp}$.
+Replacing $bp$ by $\lambda$ costs a bounded factor since
+$x\le R^2$ and $|bp-\lambda|\le16R^3/T$.
+Stirling's estimate and the two equal exponents give the last bound,
+including $x=0$ directly.
+
+Use $G(s)=(h+1-s)_+$ for the lower tail and, in the second case,
+$G(s)=(s-v+1)_+$ for the upper tail. Each function is one at its
+respective endpoint, vanishes outside its required integer tail,
+and is bounded on the original sums by $1+R^2+Tr$.
+In the first case the expectation on the original population
+dominates that on the raised population, which dominates
+$\mathbb E G(X)$. Thus the polynomial bound is needed only on the
+original sums. Dividing by it proves the lemma.
+\end{proof}
+
+For each $1\le b\le T$ one can now fix a list of
+$R^{O(1)}\exp(J)$ subsets of size $b$ that witnesses every required
+tail in Lemma~\ref{lem:profiletail} simultaneously for every eligible
+population. Indeed take independent samples. An event of probability
+$\delta$ is missed with probability at most $e^{-n\delta}$ in $n$
+trials, and there are at most $2T(2r+1)^P$ events to consider.
+The logarithm of this number is polynomial in $R$.
+
+\subsection{Realizing the sampling tests by uniform edges}
+Fix $h$ attaining the minimum defining $\mathcal A(N,r)$ and put
+$q=q_h$. Since $T\le1600R^{10}$ and $q\le N^{1/8}$,
+we have $4T^2q\le4\cdot1600^2 N^{1/5+1/8}\le N$. Take $a$ to be a nearest odd integer
+to $N/(Tq)$, and let $D_0=|N-Taq|$. The distance from $N$ to the
+nearest multiple of $2Tq$ is $Tq-D_0$. It is at least $r+2h+2$,
+since a multiple within $r+2h$ would give an integer divisible by
+$q$ in $[k-h,k+r+h]$, and the distances have parity $r$.
+Consequently
+\begin{equation}\label{eq:profileslack}
+   D_0\le Tq-r-2h-2,\qquad D_0\le aq,
+                \qquad (T-1)aq\le N.
+\end{equation}
+
+Take the weight vector $w$ from Lemma~\ref{lem:weight} with
+$w_1=1$, $w_m=q$, $m=O(F(q))$, $\sum_i w_i\le6q$.
+Retain $m-1$ independent signed equations cutting out its span.
+Make $M$ disjoint copies of each type $i$, a type being a set
+of $aw_i$ vertices. Apply Lemma~\ref{lem:matching} to these
+types together, which is possible since
+$3Maq=3Taq/8\le N$. Make a further $P$ disjoint copies of size
+$aq$, in batches of $M$, applying the same lemma separately to
+each batch. When a family of tests of equal size below $N$ is
+padded, use the same fresh vertices for all its members.
+In a coloring with red count in $[k,k+r]$ on every edge, any two
+members of such a family then have unpadded counts differing by
+at most $r$.
+
+Write $y_i$ for the modal red count of type $i$.
+For each signed equation, compare its two sides by taking
+$s=r+1$ copies of every participating type on each respective side.
+Specifically, partition the first $s\lfloor M/s\rfloor$ indices
+into groups of $s$. For each group use the same indices for every
+type and pad the two unions to $N$ as a pair. The sizes agree
+by the weight equation and are at most $6saq\le N$.
+There are at most $2r^2$ exceptional indices across the types,
+so some group contains none. The two unpadded red counts there
+are multiples of $s$ differing by at most $r$ and hence equal.
+Thus $y=t w$ for an integer $t=y_1$.
+In the same way compare each further batch with type $m$,
+using fewer than $\lfloor M/s\rfloor$ exceptional indices
+since $4r^2<\lfloor M/s\rfloor$. Its modal count must be $tq$.
+
+Exchanging the colors if necessary, assume $2t-a\ge1$,
+which is possible since $a$ is odd. For each further copy let
+$z_i$ be $tq$ minus its red count. Add the $P$ singleton tests
+consisting of one entire further copy each, with common padding.
+They imply $|z_i|\le r$ by comparison with a modal copy.
+At most a fraction $2r^2/M$ of the $z_i$ are nonzero, whence
+$\mu\le 2Tr^3/M\le16R^3$.
+
+For each $b<T$, take the unions specified by the fixed list of
+$b$-subsets, padded as one family for this $b$. This is possible
+by \eqref{eq:profileslack}. If $\mu>\lambda$, the two samples
+guaranteed for the same $b$ have red counts differing by at least
+$v-h=r+1$, a contradiction. Otherwise the list for $T$ contains
+a subset with $S_T\le h$. Include each union from this last list
+after adding or removing $D_0$ arbitrarily fixed vertices as needed
+to give size $N$. Before the adjustment, the specified union has
+red count minus blue count
+\[
+       Tq(2t-a)-2S_T\ge Tq-2h.
+\]
+After the adjustment this is at least $Tq-2h-D_0\ge r+2$,
+again impossible. The matching tests and comparisons use
+$R^{O(1)}F(q)$ edges, and the sampling lists use
+$R^{O(1)}\exp(J_h)$ edges. This proves Theorem~\ref{thm:profile}.

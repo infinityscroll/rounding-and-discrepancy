@@ -1,0 +1,6 @@
+Synthetic feasible reduction: 17 to 15 fractions, 3 full and 2 box steps
+Positive, zero and negative residuals, sparse support, step limit checked
+Synthetic local state: row clipped and held tight through the next box step
+All rows omitted, 521-bit floor, reversed direction, simultaneous endpoints
+Synthetic boundary: 4R-1 needs no steps, 4R rejects missing direction
+PASS (exact synthetic checks only)

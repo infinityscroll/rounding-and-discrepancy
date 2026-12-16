@@ -1,0 +1,6 @@
+s = 1 tested vectors 1 full mask unions 0 no cover of size 6
+s = 2 tested vectors 1 full mask unions 0 no cover of size 6
+s = 3 tested vectors 7 full mask unions 0 no cover of size 6
+s = 4 tested vectors 56 full mask unions 0 no cover of size 6
+s = 5 tested vectors 2862 full mask unions 1 no cover of size 6
+s = 6 tested vectors 1310678 full mask unions 98 no cover of size 6

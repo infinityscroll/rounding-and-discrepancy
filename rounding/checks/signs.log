@@ -1,0 +1,6 @@
+Exact grid tilts and squared comparison with optimum 363
+Signed row chord tests 23250 at or beyond a face 3316
+Signed conditional endpoints 20 rows 11 threshold 14 max error 4
+Fixed-total convex chords 3840 at or beyond a face 201 integral product identities 120
+Weighted subset second and fourth moments and positive mass 4752 uniform cases 4
+PASS (finite ingredient tests only)

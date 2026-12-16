@@ -1,0 +1,7 @@
+Harmonic parameter checks 5. Default example t 91 moves 98
+Binary example t 8 initial F 9375000000/285311670611 moves 10 dropped True cost 48 z (1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0)
+Boundary tests F > 1, F = 1, F < 1 with 1025-bit denominator. First certified t 4
+Rational example with all costs zero. Initial F 7421875000/285311670611 moves 11
+Manual k > m check, 2 certificate failures, 6 invalid inputs
+Seeded rational tests with positive potential and at least 11 moves each 50
+PASS

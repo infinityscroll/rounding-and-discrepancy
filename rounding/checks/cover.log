@@ -1,0 +1,5 @@
+12 rows, unit costs. Upward cost 12 with pipage 6
+522-bit k > m, zero support entries, rational costs and demands, empty live set
+Synthetic product reduction then final rounding, 17 to 15 to 0 fractions, cost 14
+Rejected invalid inputs 11
+PASS (finite tests only)

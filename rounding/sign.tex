@@ -1,0 +1,153 @@
+\section{Discrepancy with a row mass bound}\label{sec:sign}
+
+For $0\le u,p\le1$ write
+\[
+ \mathrm{KL}(u\Vert p)=u\log(u/p)+(1-u)\log((1-u)/(1-p))
+\]
+with the usual limiting conventions. For $0\le d\le k$ let
+\[
+ S_k(d)=k\,\mathrm{KL}\big((1+d/k)/2\Vert1/2\big),\qquad
+ d_k(r)=S_k^{-1}(\min\{r,k\log 2\}) .
+\]
+Let $\Delta_m(k)$ be the supremum of
+$\min_{\xi\in\{-1,1\}^n}\|A\xi\|_\infty$ for matrices with $m$
+rows, entries in $[-1,1]$, and $\sum_j|A_{ij}|\le k$ for every
+row. Write $\Delta_m^{\rm set}(k)$ for the restriction to
+indicators of sets of size exactly $k$.
+
+\begin{theorem}\label{thm:sign}
+For $H=\log(m/k)$ sufficiently large,
+\[
+ d_k(H-10\log H)\ \le\ \Delta_m^{\rm set}(k)
+ \ \le\ \Delta_m(k)\ \le\ d_k(H+6\log H+100).
+\]
+The upper bound has a deterministic polynomial-time algorithm
+for rational matrices. In particular both quantities are
+$(1+o(1))d_k(H)$, asymptotic to $\sqrt{2kH}$ if $H=o(k)$.
+\end{theorem}
+
+For sets, the order in the last regime follows from the classical
+entropy method, see Matou\v{s}ek \cite[Exercise 4.6.4]{mat}
+and the result of Spencer credited there. Here the upper and lower
+exponents agree up to $O(\log H)$ throughout the transition to
+monochromatic sets. The bound includes all $m$ by $k$ matrices
+with entries in $[-1,1]$. It concerns $m/k\to\infty$, leaving
+the constant in the square case untouched. For comparison, the
+bound of Reis and Song \cite[Theorem 1.2]{rs} for $k$ columns is
+$\sqrt{3k\operatorname{arsinh}(10m/k)}+4$, with leading term
+$\sqrt{3kH}$ as $H\to\infty$. Their proof uses a potential and
+second derivatives at a constrained minimizer.
+
+\begin{proof}
+We first prove the upper bound. Start with $\xi=2y-\mathbf1$,
+$y\in[0,1]^n$. Take a vertex satisfying $A\xi=0$, which is
+feasible by $y=\mathbf1/2$. At most $m$ entries are fractional.
+Keep the other entries fixed, including their factors below.
+For $D=0,\ldots,k-1$ use
+\[
+ w=m^{-4}\left\lfloor m^4\sqrt{(k+D)/(k-D)}\right\rfloor,\quad
+ C=(w+w^{-1})/2,\qquad \lambda=(w^2-1)/(w^2+1).
+\]
+Take the first $D$ with $w^{-D}C^k\le k/(2^{100}mh^2)$, using
+$h$ of Section~\ref{sec:upper}. If none works take $D=k$ and
+return any signing. All tests are rational using integer square roots.
+
+For $\theta=\log w$ the exponent $D\theta-k\log\cosh\theta$
+is maximized at $\theta=\frac12\log((k+D)/(k-D))$, with value
+$S_k(D)$ by substitution. Our rounded choice loses at most
+$2k/m^4$. As $D=0$ fails, even in the fallback case we have
+\[
+                  S_k(D-1)\le H+2\log H+71 .
+\]
+For $k\le2^{40}h^2$ the increment up to $D$ is at most
+$(\log(2k)+1)/2$ by integrating the derivative
+$\tfrac12\log((k+d)/(k-d))$ over the last unit interval.
+This gives the required rate. For $k>2^{40}h^2$, use
+$S_k(d)\ge d^2/(2k)$ to obtain $D\le 1+\sqrt{2.2kH}<k$.
+With $B,R$ as in Section~\ref{sec:upper}, $D+2B<k$ and
+$S_k(D+2B)-S_k(D-1)\le(2B+1)\cdot 2\sqrt{H/k}<6$.
+Thus it suffices to reach $D$ in the first branch and $D+2B$
+in the second.
+
+For a successful test use the sum $F$ of the $2m$ products
+\[
+             F_i^\pm=w^{-D}C^k\prod_j(1\pm\lambda A_{ij}\xi_j).
+\]
+For $|v|\le1$,
+$\log(1+\lambda v)\ge \theta v-|v|\log C$
+by the chords on $[-1,0]$ and $[0,1]$. Hence any row with
+$|A_i\xi|\ge D$ contributes at least one. Initially the product
+after the prefactor is at most one since $\log(1+u)\le u$
+and $A_i\xi=0$. Thus $F\le 2k/(2^{100}h^2)$.
+In the first branch this is below one. Round one coordinate
+at a time to the endpoint with smaller $F$, using affinity.
+
+In the second branch the initial value is below $R/64$.
+Clip at $|A_i\xi|=D$ and use the descent of
+Section~\ref{sec:upper}, without a cost constraint.
+The absolute log derivative of each factor in $y_j$ is at most
+$2\lambda/(1-\lambda)=w^2-1\le4\sqrt{H/k}<1$.
+Thus the trace contribution from the products is at most
+$8R^2H/k\le R/(64h)$, and the derivative and step bounds are
+unchanged. Every active constraint has a fixed rational normal.
+Lemma~\ref{lem:finish} applied to the last fewer than $4R$
+coordinates loses at most $B$ in $Ay$, hence at most $2B$ in
+$A\xi$. This proves the upper bound including its bit complexity.
+Here and below, polynomially many factors from already fixed
+coordinates may be kept in the prefactors.
+
+\paragraph{Random sets.}
+Put $d=d_k(H-10\log H)$, $n=2k\lceil H^3\rceil$ and take $m$
+independent uniform $k$-subsets of $[n]$. Given a signing, fix
+$n/2$ elements with the majority sign. Let $X$ count these in
+one row. It suffices that $X\ge (k+d)/2$. We show
+\begin{equation}\label{eq:signtail}
+            \Pr(X\ge(k+d)/2)\gtrsim e^{-H}H^7 .
+\end{equation}
+Let $s_0=\lceil(k+d)/2\rceil$. For $k\le32H$ take just $s=s_0$.
+For $k>32H$ take $s=s_0+j$, $0\le j\le\lfloor\sqrt{k/H}\rfloor$.
+In the latter case $d\le\sqrt{2kH}$, so this window lies inside
+$[k/2,3k/4]$ for large $H$. Conditioning independent fair bits on
+their total $n/2$ gives
+\[
+ \Pr(X=s)=\Pr(\mathrm{Bin}(k,1/2)=s)
+ \frac{\Pr(\mathrm{Bin}(n-k,1/2)=n/2-s)}
+      {\Pr(\mathrm{Bin}(n,1/2)=n/2)}
+ \ \gtrsim\ k^{-1/2}e^{-S_k(2s-k)}.
+\]
+Indeed the ratio is bounded below by Stirling's inequalities since
+$(s-k/2)^2/(n-k)=O(H^{-2})$. The first mass bound holds also at
+$s=k$. For $k\le32H$ the rate increases by at most
+$\log(2k)+1$ from $d$ to $2s_0-k$ by the last-interval bound
+above. For $k>32H$ the derivative is $O(\sqrt{H/k})$ throughout
+the window, giving a bounded increase. Summing proves
+\eqref{eq:signtail}. Since $m e^{-H}H^7=kH^7\gg n$, a union
+bound over $2^n$ signings proves the claim. Repeated rows can be
+removed and new distinct sets added on fresh elements if necessary.
+
+Finally $d_k$ is concave and nondecreasing from zero including
+its constant extension. This gives the uniform relative estimate,
+and $S_k(d)\sim d^2/(2k)$ for $d=o(k)$ gives the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:gamesigns}
+Let $\rho(k,m)$ be the smallest covering radius of a binary code
+of length $k$ with at most $m$ words. Then as $H\to\infty$,
+\[
+                 k-2\rho(k,m)=(1+o(1))d_k(H).
+\]
+In particular for fixed $s>1$ and $m=\lfloor k^s\rfloor$ the
+distance below $k/2$ is asymptotic to $\sqrt{(s-1)k\log k/2}$.
+\end{corollary}
+\begin{proof}
+Encode codewords by signs. Their inner product with another sign
+vector is $k$ minus twice the Hamming distance. The upper bound
+for $k-2\rho$ follows from Theorem~\ref{thm:sign}. Conversely choose
+$m$ independent uniform words. For each target, the probability
+of inner product at least $d_k(H-10\log H)$ satisfies
+\eqref{eq:signtail} by the same computation without the conditioning
+ratio. Take a union bound over all $2^k$ targets.
+\end{proof}
+For context on the existence of small covering codes, including
+linear codes, see \cite[Theorem 1.3 and Corollary 1.4]{bazzi}.
+The converse here applies to arbitrary codes.

@@ -1,0 +1,15 @@
+\clearpage
+\section{Complete code for the seven-coordinate check}\label{app:boxes}
+Run the following with Python 3.10 or later. Each set bit of a
+mask in \texttt{bad} represents an excluded rounding. The program
+requires no input. Caching and ordering affect only the running time.
+\smallskip
+\VerbatimInput[fontsize=\footnotesize]{checks/boxes.py}
+
+\clearpage\noindent A separate determinant search in \texttt{checks/seven.cpp}
+uses the reduction of Appendix~A with $s=7$ and $d\le32$.
+Up to reversal and complementation it scans $2\,651\,600\,160$
+tuples counted with denominators. Of these, $40$ pass the cover
+test, the constant half-vector for each $d$ and the constant
+three-eighths vector when $4\mid d$. This additional search
+is unnecessary for Theorem~\ref{thm:seven}.

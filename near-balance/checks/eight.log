@@ -1,0 +1,15 @@
+Fano Gram matrices, all ideal dual weights, Cauchy bounds, 11t inverse row OK
+t=1 j=0 eps=-2 N= 5 vertices= 9 tile tuples=      384 minimum max imbalance=3
+t=1 j=0 eps=+0 N= 7 vertices=13 tile tuples=     1280 minimum max imbalance=3
+t=1 j=0 eps=+2 N= 9 vertices=17 tile tuples=     5760 minimum max imbalance=3
+t=1 j=1 eps=-1 N= 5 vertices= 9 tile tuples=      384 minimum max imbalance=3
+t=1 j=1 eps=+1 N= 7 vertices=13 tile tuples=     2048 minimum max imbalance=3
+t=1 j=2 eps=+0 N= 5 vertices= 9 tile tuples=      384 minimum max imbalance=3
+t=1 11t        N=11 vertices=23 tile tuples=    30720 minimum max imbalance=3
+t=3 j=0 eps=-2 N=19 vertices=35 tile tuples=   540672 minimum max imbalance=3
+t=3 j=0 eps=+0 N=21 vertices=39 tile tuples=   532480 minimum max imbalance=3
+t=3 j=0 eps=+2 N=23 vertices=43 tile tuples=  1916928 minimum max imbalance=3
+t=3 j=1 eps=-1 N=17 vertices=31 tile tuples=   331776 minimum max imbalance=3
+t=3 j=1 eps=+1 N=19 vertices=35 tile tuples=   655360 minimum max imbalance=3
+t=3 j=2 eps=+0 N=15 vertices=27 tile tuples=   114688 minimum max imbalance=3
+t=3 11t        N=33 vertices=69 tile tuples= 33280000 minimum max imbalance=3

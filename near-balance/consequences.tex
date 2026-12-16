@@ -1,0 +1,48 @@
+\section{A polynomial and an exponential minimum at the same divisor}
+
+Theorem~\ref{thm:profile} yields a simple family in which the
+exponential rate is explicit. It also quantifies how much information
+can disappear if we only record the first missing divisor.
+
+\begin{corollary}\label{cor:contrast}
+Let $R=r+2$, $H_*=(r+1)^2$. Choose an integer $A\ge10R^2$
+such that $F(A)\ge\exp((r+1)/e)$. Let $L$ be any positive multiple
+of every integer through $A$. For $1\le u\le R^2+1$ and $k=L+u$,
+\[
+ \log m_k(2k+r)=J_{\min(u-1,H_*)}+O(\log R)
+\]
+with an absolute implied constant. In particular the two choices
+$k=L+1$ and $k'=L+1+R^2$ have the same $Q(k,r)=Q(k',r)=R$,
+yet
+\[
+ m_k(2k+r)=\exp(r/e+O(\log R)),\qquad
+ m_{k'}(2k'+r)=R^{O(1)}.
+\]
+\end{corollary}
+\begin{proof}
+For $h<u$, the interval $[k-h,k+r+h]$ lies strictly between
+$L$ and $L+(u+r+h+1)$. The latter increment divides $L$ for
+$h\le H_*$, whence $q_h\le u+r+h+1=O(R^2)$.
+For $h\ge u$ the interval contains $L$, so $q_h>A$.
+Since $J_h$ decreases, the last index below $u$ (or $H_*$ if
+smaller) attains the claimed rate up to $O(\log R)$.
+The entropy term has logarithm $O(R^2/N)=O(1)$.
+Finally, the interval of $R-1$ consecutive integers starting at
+either $k$ or $k'$ begins at residue one modulo $R$ and meets
+every smaller modulus in a multiple.
+\end{proof}
+
+In fact all limiting rates between $0$ and $1/e$ occur with
+$Q(k,r)=O(r)$ and $N/r^2\to\infty$. For fixed $\alpha\ge0$
+take $u=1+\lfloor\alpha(r+1)\rfloor$. Homogeneity of $I$ and
+the formula for $\lambda_h$ show that the limit of
+$r^{-1}\log m_k(2k+r)$ is
+\[
+ I\!\left(\alpha,
+ \exp\bigl((\alpha+1)\log(\alpha+1)-\alpha\log\alpha-1\bigr)\right).
+\]
+This is continuous, equals $1/e$ at zero, and tends to zero by
+the bound $1/(2\alpha)$ for $\alpha>0$ obtained as for $J_{H_*}$.
+The choice $u=1+R^2$ gives zero itself. Conversely, $h=0$ in
+Theorem~\ref{thm:profile} bounds the upper limiting rate by $1/e$
+under these assumptions.

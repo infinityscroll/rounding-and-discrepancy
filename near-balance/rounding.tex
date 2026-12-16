@@ -1,0 +1,49 @@
+\appendix
+\section{A reproducible finite check of the six-set bound}
+
+Theorem~\ref{thm:six} has a second verification by exhaustive search.
+We give the reduction so that a reader can reproduce the check
+without using the case analysis.
+
+If $s$ coordinates of the vertex in that proof are fractional,
+choose $s$ independent rows on those columns. Their right-hand
+sides after fixing the other coordinates are in $\Z+1/2$.
+Cramer's rule then writes each fractional coordinate as
+$x_i=t_i/(2d)$, where $d$ is the absolute determinant of this
+binary submatrix. Border its sign transform $1-2A_{ij}$ with
+ones and subtract the first row from the others. The resulting
+determinant has absolute value $2^s d$. Hadamard's inequality
+gives $d\le\lfloor(s+1)^{(s+1)/2}/2^s\rfloor$.
+
+For each denominator and each nondecreasing $s$-tuple of integers
+$1\le t_i<2d$, keep every possible row $S\subseteq[s]$ for which
+$\sum_{i\in S} t_i=(2a+1)d$ for an integer $a$. It disallows
+exactly the assignments $Y\subseteq[s]$ with $|Y\cap S|$ outside
+$\{a,a+1\}$. Test whether six or fewer rows can disallow all
+assignments. At each step choose one surviving assignment, branch
+on every row disallowing it, and remove the assignments that
+row disallows. This search exhausts every potential obstruction.
+Allowing rows without a rank test only enlarges the search.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$s$ & Maximum $d$ & Tuples examined & Requiring a cover search\\
+\midrule
+1 & 1 & 1 & 0\\
+2 & 1 & 1 & 0\\
+3 & 2 & 11 & 0\\
+4 & 3 & 86 & 0\\
+5 & 6 & 4,900 & 6\\
+6 & 14 & 2,385,644 & 306\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table records the counts from \texttt{checks/independent.cpp}.
+The last column counts tuples for which all possible rows together
+exclude every assignment. In no case do six rows suffice.
+A separate implementation in \texttt{checks/six.py} removes common
+factors of $d,t_1,\ldots,t_s$ and uses symmetry under simultaneous
+complementation. It likewise finds no obstruction. Neither computation
+is needed for the proof in Section~\ref{sec:six}.

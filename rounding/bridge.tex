@@ -1,0 +1,112 @@
+\section{Coloring and the multicover gap}\label{sec:bridge}
+
+Fix $m$. In this section $A$ denotes the matrix whose $n=2^m-1$
+columns are all the nonzero binary vectors of length $m$. A coordinate
+counts the points with a specified set of memberships among the $m$
+rows. We allow repeated rows and ignore isolated points. Write
+\[
+ P=\{v\in\mathbb R^n_{\ge0}:Av=\mathbf1\},\quad
+ C_k=\{c\in\{0,\ldots,k\}^n:Ac\ge k\mathbf1\},\quad
+ U_k=\operatorname{conv}(C_k)+\mathbb R^n_{\ge0}.
+\]
+The polytope $P$ is compact as every column is nonzero. The
+identification below is related to the usual integrality-gap
+decomposition principle \cite{cv}. Using the universal set of
+columns lets us require equality on the fractional side.
+
+\begin{lemma}\label{lem:identify}
+For $\lambda_m(k)=kG_m^{\rm set}(k)$ we have
+\[
+                 \lambda_m(k)=\min\{L: LP\subseteq U_k\},
+\]
+where $LP=\{Lv:v\in P\}$. The worst weighted gap is attained
+on at most $m$ linearly independent columns.
+\end{lemma}
+\begin{proof}
+Let $L$ be the minimum on the right. It exists and is rational.
+It suffices to test the vertices $v$ of $P$, each test being a
+rational linear program with a finite optimum, since a large
+multiple of $v$ dominates an integral cover on its support.
+Every vertex has independent support columns by perturbation.
+
+Given any set system and a fractional unit cover $x$, thin each
+column to subcolumns so every row sum becomes exactly one. More
+precisely, if row $i$ has sum $a_i$, distribute the mass of each
+column over the subsets formed by retaining incidence $i$ with
+probability $1/a_i$, independently. Discard empty columns and pool
+equal types, obtaining $v\in P$. Give each resulting type the
+cheapest cost of any parent contributing positive mass. Then
+$Lv$ dominates a convex combination of integer covers of demand
+$k$ using these types. One costs at most $L$ times the original
+fractional unit cost. Lifting to cheapest parents preserves
+coverage, since arbitrary repetitions are allowed. Taking the
+optimal unit cover gives $\lambda_m(k)\le L$.
+
+For the reverse inequality choose a vertex $v$ requiring $L$.
+Restrict to its support. The linear program minimizing $t$
+subject to $tv$ dominating a convex combination of covers
+has dual
+\[
+        \max_{w\ge0,\ w^\top v\le1}
+                  \ \min_{c\in C_k:\,\operatorname{supp}c
+                     \subseteq\operatorname{supp}v}w^\top c.
+\]
+At optimal weights the minimum integral cost equals $L$, since
+truncating a cover at $k$ preserves coverage. The fractional cost
+is at most $k$ by using $kv$. It is positive since zero-cost
+fractional feasibility would give a zero-cost integral cover.
+Thus the gap is at least $L/k$ on these columns.
+\end{proof}
+
+Recall that $R_m(p,k)$ is the least $r\ge0$ such that every family
+of $m$ sets of size $pk+r$ has a coloring with $p$ colors and
+at least $k$ points of each color in each set. This property
+persists as $r$ increases, by trimming sets independently.
+
+\begin{theorem}\label{thm:bridge}
+Put $\delta_m(k)=\lambda_m(k)-k$. For every $p\ge2$ and $k\ge1$,
+\[
+ \lceil p\delta_m(k)\rceil-m+1\ \le R_m(p,k)
+ \ \le\ \lceil p\delta_m(k)\rceil+
+ (m-1)\min\{p-1,\max(0,n-2)\}.
+\]
+In particular the difference from $p\delta_m(k)$ is bounded in
+terms of $m$ alone.
+\end{theorem}
+\begin{proof}
+Let $\lambda=\lambda_m(k)$. Choose a vertex $v$ requiring $\lambda$
+in Lemma~\ref{lem:identify}. The multiplicity vector
+$\lfloor(p\lambda-\epsilon)v\rfloor$ for sufficiently small
+$\epsilon>0$ lies outside $pU_k$, by upward closure. It therefore
+cannot supply $p$ covers. Every row has size at least
+$\lceil p\lambda\rceil-m$, because fewer than $m$ units were
+lost in rounding any row. Trimming all rows to this size still
+precludes a coloring, giving the lower bound when nontrivial.
+
+First observe that one can meet the demand for each of $a$ colors in any
+family of minimum size $ak+(a-1)(m-1)$. For $a\ge2$ trim each
+row to this size and let $x$ be the multiplicity vector.
+Take a vertex of $0\le y\le x$ with $Ay=(k+m-1)\mathbf1$.
+Scaling $x$ gives feasibility. There are at most $m$ nonintegral
+entries by linear dependence. Rounding down gives one cover at
+demand $k$ using at most $k+m-1$ per row. Repeat on the remainder.
+This proves the claim by induction from $a=1$.
+
+For the upper bound let $E$ denote the last term on the right and
+take $Ax=N\mathbf1$ with $N=\lceil p\lambda\rceil+E$, $x$ integral
+and nonnegative. Since $\lambda x/N\in U_k$, there exist at most
+$n$ vectors $c_j\in C_k$ and $\alpha_j\ge0$ such that
+\[
+          \sum_j\alpha_j=p,\qquad
+          \sum_j\alpha_j c_j\le (p\lambda/N)x .
+\]
+Indeed maximize the sum of coefficients in this packing linear
+program without the equality. A basic optimum uses at most $n$
+positive coefficients, and one can scale their sum back to $p$.
+Assign $\lfloor\alpha_j\rfloor$ colors according to each $c_j$.
+The number $a$ left is at most $\min(p,n-1)$. The residual stock
+dominates the sum of the fractional remainders times their covers
+plus $(1-p\lambda/N)x$. Thus every row has at least $ak+E$ points
+left. If $a>0$ the preceding observation applies. Any unassigned
+points can receive arbitrary colors.
+\end{proof}

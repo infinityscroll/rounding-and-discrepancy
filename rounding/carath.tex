@@ -1,0 +1,152 @@
+\section{Sparse convex combinations and finite games}\label{sec:carath}
+
+Consider a finite list $v_1,\ldots,v_n\in[0,1]^m$ and a target
+$\mu=\sum_j x_jv_j$ with $x\ge0$, $\sum_j x_j=1$. Let $E_m(k)$ be
+the worst, over all such lists and targets, of the least
+$\ell_\infty$ distance from $\mu$ to a convex combination supported
+on at most $k$ list entries. Define $E_m^{\rm eq}(k)$ using averages
+of $k$ entries, with repetitions allowed. Put
+\[
+ J(d)=\inf_{0\le p\le 1-d}\mathrm{KL}(p+d\Vert p),\qquad 0\le d<1 .
+\]
+This is the optimal binary Pinsker function with total variation
+normalized to lie in $[0,1]$ \cite{fht}. It is convex by joint
+convexity and projection, and finite and continuous on $[0,1)$.
+Indeed the second derivative of binary divergence in its first
+argument is at least four, so $J(d)\ge2d^2$, while $p=1/2$ gives
+$J(d)\sim 2d^2$ at zero. Thus $J$ is strictly increasing. It tends
+to infinity at one since $p\le1-d$ and $p+d\ge d$.
+
+\begin{theorem}\label{thm:carath}
+Uniformly as $H=\log(m/k)\to\infty$,
+\[
+ kJ(E_m(k))=H+O(\log H),\qquad kJ(E_m^{\rm eq}(k))=H+O(\log H).
+\]
+Thus both errors are asymptotic to $J^{-1}(H/k)$. The upper
+rate admits a deterministic polynomial-time algorithm for
+rational input, given the coefficients of the target.
+In particular if $H=o(k)$ the worst error is asymptotic to
+$\sqrt{H/(2k)}$. For the cube $[-1,1]^m$ all errors double.
+\end{theorem}
+
+Classical sparse approximation and its derandomization
+\cite{alth,hl} give an error bound of order $\sqrt{\log(2m)/k}$.
+Reis and Rothvoss \cite[Corollary 5]{rr} give the order
+$O(\sqrt{\log(2m/k)/k})$ on the cube. The point of the comparison
+here is the leading constant and the common transition for arbitrary
+weights and equal weights. We first prove the upper estimate.
+Theorem~\ref{thm:carathlower} gives the lower one.
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:carath}]
+We use $M=m+1$ as the dimension parameter to allow one extra
+equality. For this proof put $H'=\log(M/k)=H+o(1)$ and
+$h=\lfloor L(k,M)\rfloor$, $l=\lfloor L(1,h)\rfloor$, as in
+Section~\ref{sec:upper}. For $k\ge M$ or $h<1000$ simply repeat
+one entry, recording its multiplicity. These cases do not arise
+as $H\to\infty$. Otherwise include both the
+original rows and their complements $1-v_{ij}$ among the tests,
+where $v_{ij}$ denotes coordinate $i$ of $v_j$. For one test write
+$v_j'$ for its entries and $p=\sum_j x_jv_j'$ for its mean.
+
+\paragraph{Sampling when $k\le2^{40}h^2$.}
+For existence, take $k$ independent draws from $x$. By the binary
+Chernoff bound each test exceeds $p+d$ with probability at most
+$\exp(-kJ(d))$. Indeed the moment generating function for one
+draw is at most $1-p+p e^\theta$ by convexity, and minimizing the
+exponential bound gives the binary divergence. Taking
+$d=J^{-1}((\log(2m)+1)/k)$ suffices by a union bound. This gives
+the stated rate since $\log(2m)=H+O(\log H)$.
+
+For a rational algorithm put $N=m^2$. Try $d=1/N,2/N,\ldots,1$.
+For each test skip $p=0$ and $p+d\ge1$, restricting draws to
+the support of $x$. Otherwise let
+\[
+ a=\lfloor Nk(p+d)\rfloor/N,\quad q=a/k,\quad
+ w=\frac{q(1-p)}{p(1-q)},\quad
+ r=\lfloor m^5 w^{1/N}\rfloor/m^5,\qquad w'=r^N .
+\]
+Here $1\le w'\le w$ and $q\ge p+d-1/N$. The estimator for
+draws $j_1,\ldots,j_k$ is
+\[
+      r^{-Na}\prod_{s=1}^k(1+(w'-1)v'_{j_s}).
+\]
+It is at least one on a violation by the logarithmic chord.
+At $w$ in place of $w'$ with prefactor $w^{-a}$ the expectation
+is $\exp(-k\,\mathrm{KL}(q\Vert p))$. Its log changes by at most
+$kN/m^5\le1/m^2$ as the log tilt changes by at most $N/m^5$ and
+the absolute derivative is at most $k$. Take the first grid point
+with sum of rational expectations below one and minimize the
+conditional sum successively. Each unfixed factor contributes
+$1+(w'-1)p$. Integer roots, grid size, exponents and bit lengths
+are all polynomial in the explicit input size.
+
+Set $d_*=J^{-1}((\log(2m)+1)/k)$. The preceding argument succeeds
+by $d_*+2/N$ since $kJ(d-1/N)\ge\log(2m)+1$ once $d\ge d_*+1/N$.
+To control the rate near one, observe that
+$J(d)=-\log(1-d)+O(1)$ on $[0,1)$ by the elementary entropy
+bounds in the proof of Corollary~\ref{cor:saturate}. In particular
+$1-d_*\gtrsim1/m$. Convexity gives
+\[
+ J(d_*+2/N)-J(d_*)\le
+ \frac{4}{N(1-d_*)}\big[J((1+d_*)/2)-J(d_*)\big]=O(1/m).
+\]
+Multiplication by $k\le m$ costs only a bounded amount in the rate.
+
+\paragraph{Descent with an exact count when $k>2^{40}h^2$.}
+Now $H'=o(k)$. View $kx$ as a stock of $k$ draws. Split each
+entry into unit entries and at most one remainder using identical
+columns. The new vector is in the cube, has sum $k$, and supplies
+the target sum $kp$ in each test. Move to a vertex preserving
+these equalities. At most $M$ coordinates remain fractional.
+Define
+\[
+ D=\left\lceil\sqrt{k(h+2l+80)/2}\right\rceil,\qquad
+ w=1+4D/k,\qquad C=1+(w-1)p,\qquad r_j=\frac{1+(w-1)v_j'}{C}.
+\]
+Use for each test the product
+\[
+       F_i=w^{-\lfloor kp+D\rfloor} C^k
+                    \prod_j(1+y_j(r_j-1)),
+\]
+including the fixed entries. Initially $\sum_j y_j(r_j-1)=0$,
+so the last product is at most one. On the entire slice
+$\sum_j y_j=k$ the chord inequality gives
+\[
+ \sum_j\log(1+y_j(r_j-1))\ \ge\ \sum_j y_j\log r_j
+     \ \ge\ (\log w)\sum_j y_jv_j'-k\log C.
+\]
+Hence a test at or above $kp+D$ contributes at least one.
+
+Put $\theta=\log w$. The function $\log(1-p+p e^\theta)$ has
+second derivative at most $1/4$ and initial slope $p$. Therefore
+the initial log potential per test is at most
+\[
+ \theta-\theta D+k\theta^2/8
+ =\theta-2D^2/k+(k/8)(\theta-4D/k)^2
+ \le\theta-2D^2/k+8D^4/k^3.
+\]
+Since $D\le\sqrt{kH'}$, $\theta<1$ and $8D^4/k^3<1$, the
+sum $F$ is at most $2k e^{-70}/(H')^2<R/64$, where
+$R=\lfloor2^{-38}k/h^2\rfloor$. Use the descent of
+Section~\ref{sec:upper} with $M$ in place of $m$, holding
+the count fixed in place of the cost. Clip at the $2m$ test
+boundaries. The absolute log derivatives of the factors are at
+most $\max(r_j-1,1/r_j-1)\le w-1\le4\sqrt{H'/k}<1$.
+Thus the projected product trace is at most
+$8R^2H'/k\le R/(64h)$ as in Theorem~\ref{thm:sign}. All step
+and bit bounds apply, since the number of copies added is at
+most $k\le M$ and the fixed factors are rational constants.
+
+For the last fewer than $4R$ fractional coordinates apply
+Lemma~\ref{lem:finish} to the $m$ original rows and the row of
+ones with zero costs. Both the count error and each original
+row error are at most $B=\lfloor\sqrt{k/h}\rfloor$ in absolute
+value. Flip as many of these rounded bits as needed to restore
+the exact count. This is possible since the residual target count
+was an integer between zero and the number of these bits.
+The result is an average of $k$ list entries within
+$d=(D+2B)/k\sim\sqrt{H/(2k)}$ of the target in every coordinate.
+Also $kJ(d)\le 2kd^2+O(kd^4)\le H+O(\log H)$ by testing
+$p=1/2$, since $DB/k=O(1)$ and $H^2/k=O(1)$. The uniform
+relative estimate follows from the concavity of $J^{-1}$.
+\end{proof}

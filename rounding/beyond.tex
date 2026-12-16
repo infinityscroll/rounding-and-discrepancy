@@ -1,0 +1,50 @@
+\section{Demands comparable to or larger than the row count}\label{sec:all}
+
+For general coefficients a uniform order estimate also holds beyond
+the range of Theorem~\ref{thm:rate}. The equal-demand binary problem
+behaves differently, as shown in Section~\ref{sec:period}.
+
+\begin{theorem}\label{thm:all}
+For every $m\ge6$ and $k\ge1$, with $J=\log(1+m/k)$,
+\[
+                 G_m(k)-1\asymp \sqrt{J/k}+J/k
+\]
+with absolute comparison constants. The lower bound can be realized
+up to constants with unit costs and all right hand sides equal to $k$.
+\end{theorem}
+\begin{proof}
+When $H$ is sufficiently large this follows from
+Theorem~\ref{thm:rate}, since $J\sim H$ and \eqref{eq:sandwich}
+gives $t(k,H)-k\asymp \sqrt{kH}+H$ (also $I(k,t)\le t-k$).
+Otherwise $m/k$ is bounded by an absolute constant and the
+right hand side has order $\sqrt m/k$.
+
+For an upper bound valid at every $m,k$, scale a basic optimum
+by $1+2048\lceil\sqrt m\rceil/k$. The spare coverage in every
+row is at least $2048\sqrt m$. Keep integer parts fixed and
+apply Lemma~\ref{lem:finish} to the $u\le m$ strictly fractional
+parts if there are any. The loss is at most $2048\sqrt m$ since
+$u\log(2m/u)\le2m/e<m$. The cost does not increase during rounding.
+This alternative applies even for $m<6$ and is deterministic and
+polynomial for rational inputs.
+
+For a lower bound take the largest power of two $n$ with
+$2(n-1)\le m$, so $n\ge4$ and $n\asymp m$. Take a Sylvester sign
+matrix of order $n$, whose first row is all ones and whose columns
+are orthogonal. For each noninitial row $h$, use the two binary
+rows $(\mathbf1\pm h)/2$. Duplicate rows if needed. Take unit costs
+and common demand
+\[
+       b=\tfrac n2(a+\tfrac12),\qquad
+       a=\max\{0,\lceil 2k/n-1/2\rceil\}.
+\]
+Thus $k\le b<k+n/2$ and $b$ is integral. The constant vector
+$x^*=(a+1/2)\mathbf1$ attains the fractional optimum $2b$ by
+complementarity of the row pairs. For any integer solution let
+$y=x-x^*$ and $u=\mathbf1^\top y$. Feasibility implies
+$|hy|\le u$ for every noninitial row, and the initial row has sum
+$u$. Orthogonality gives $nu^2\ge n\|y\|_2^2\ge n^2/4$. Thus the
+gap exceeds one by at least $\sqrt n/(4b)$. In the range at hand
+$b=O(k)$. Finally, multiplying every row and its right hand side by
+$k/b$ makes the demand exactly $k$ without changing the gap.
+\end{proof}

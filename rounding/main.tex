@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor,fancyvrb}
+\definecolor{ink}{HTML}{164F5A}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdftitle={Sharp rounding bounds for covers, discrepancy and sparse strategies},pdfauthor={}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Rounding, discrepancy and sparse strategies}}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\parskip}{2.2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{ink}PREPRINT\hfill 15 December 2026}
+\par\smallskip\hrule\bigskip
+{\LARGE\bfseries\noindent Sharp rounding bounds for covers, discrepancy\\[2pt]and sparse strategies\par}
+\begin{abstract}
+We give matching asymptotic bounds for four rounding problems
+with $m$ constraints and scale $k=o(m)$. Write $H=\log(m/k)$.
+For covering integer programs with coefficients in $[0,1]$,
+demands at least $k$ and unrestricted multiplicities, the worst
+LP gap $G$ satisfies $k(G-1-\log G)=H+O(\log H)$. Binary matrices
+with unit costs attain the same estimate. We obtain a second
+rate for rounding with specified marginals and two-sided error.
+For signed matrices with entries bounded by one and absolute row
+sums at most $k$, the worst discrepancy is asymptotic to
+$\sqrt{2kH}$ when $H=o(k)$. In the same regime the largest
+additional loss from using just $k$ actions in an $m$ by $m$
+zero-sum game with payoffs in $[0,1]$ is asymptotic to
+$\sqrt{H/(2k)}$, even for arbitrary mixing weights. We give the
+full entropy profiles beyond this regime. The upper bounds use
+deterministic polynomial-time rounding on rational inputs. A
+product potential controls the large deviations while a concave
+penalty reduces the dimension before a final discrepancy step.
+\end{abstract}
+
+\section{The cost of integrality}
+
+A fractional cover can buy arbitrary fractions of sets. An integral
+cover must buy whole copies but may buy the same set repeatedly.
+When the demand per element grows, the excess cost can be much
+smaller than the fractional cost itself. We estimate this excess
+with its leading constant as long as the demand is sublinear in
+the number of requirements.
+
+Let $G_m(k)$ denote the supremum, over finite matrices
+$A\in[0,1]^{m\times n}$, demands $b\ge k\mathbf1$ and costs $c\ge0$,
+of the ratio
+\[
+ \frac{\min\{c^\top x: Ax\ge b,\ x\in\mathbb Z_{\ge0}^n\}}
+      {\min\{c^\top x: Ax\ge b,\ x\in\mathbb R_{\ge0}^n\}} .
+\]
+We require a positive finite denominator and take $m,k$ to be
+positive integers. There are no upper bounds on $x$. Write
+$G_m^{\rm set}(k)$ for the weighted set multicover case
+$A\in\{0,1\}^{m\times n}$ and $b=k\mathbf1$, and $G_m^{\rm unit}(k)$
+for its restriction to unit costs. We use natural logarithms. Put
+\[
+ H=\log(m/k),\qquad I(a,t)=t-a+a\log(a/t),\qquad I(0,t)=t.
+\]
+For $a>0$, $u\ge0$ let $t(a,u)\ge a$ solve $I(a,t(a,u))=u$.
+
+\begin{theorem}\label{thm:rate}
+For $H$ sufficiently large, uniformly in $k$,
+\[
+ t(k,H-10\log H)\ \le\ kG_m^{\rm unit}(k)
+    \ \le\ kG_m^{\rm set}(k)\ \le\ kG_m(k)
+    \ \le\ t(k,H+2\log H+80).
+\]
+\end{theorem}
+
+The two outer bounds are Theorems~\ref{thm:lower} and
+\ref{thm:upper}. The upper bound is constructive for binary-encoded rational input. Its step bound is large, and its explicit
+sufficient threshold $H\ge1002$ is intended for asymptotics.
+A separate guarantee applies at every input size.
+For any of the three gaps $G$,
+\[
+        G-1=\frac{t(k,H)-k}{k}
+                     \left(1+O\left(\frac{\log H}{H}\right)\right).
+\]
+Indeed $I(k,k+v)$ is convex in $v$ and vanishes at zero, so its
+inverse in $v$ is concave. Three consequences illustrate the range.
+\begin{itemize}
+\item If $k=o(H)$, then $G\sim H/k$. This follows by dividing
+$t-k-k\log(t/k)=H$ by $k$.
+\item If $H/k\to\gamma\in(0,\infty)$ with $H\to\infty$,
+then $G\to\alpha>1$, where $\alpha-1-\log\alpha=\gamma$.
+For $k\sim\log m$ the limiting ratio is about $3.14619$.
+\item If $H\to\infty$ and $H=o(k)$, Taylor expansion gives
+$G-1\sim\sqrt{2H/k}$. In particular for $k=\lfloor m^\xi\rfloor$,
+$0<\xi<1$, this is $\sqrt{2(1-\xi)\log m/k}$ to first order.
+\end{itemize}
+Theorem~\ref{thm:all} also gives the order of $G_m(k)-1$ for all
+demands. For a fixed number of rows the binary problem is arithmetic.
+Let $R_m(p,k)$ be the smallest extra size $r$ ensuring that any $m$
+sets of size $pk+r$ can be colored so that every set contains at
+least $k$ points of each of $p$ colors. At $k=1$ this is related
+to polychromatic coloring and cover decomposition \cite{bprs}.
+We prove
+\[
+             R_m(p,k)=p\,k(G_m^{\rm set}(k)-1)+O_m(1).
+\]
+The scaled excess $k(G_m^{\rm set}(k)-1)$ and the thresholds
+$R_m(p,k)$ have a common eventual period in $k$, uniform in $p$.
+Sections~\ref{sec:bridge} and~\ref{sec:period} identify the least
+such common period and the exact zero set of the scaled excess.
+
+\paragraph{Three other uses of the same descent.}
+A shortage is only one kind of rounding error. The same argument
+also controls large positive deviations, signs, and exact counts.
+The following consequences illustrate the range of the method.
+Here $H\to\infty$ and $H=o(k)$, and the table gives leading
+terms for worst-case errors. The cited theorems also treat
+$k=O(H)$, where the three rates have different shapes.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problem & Worst error & Reference\\
+\midrule
+Rounding with exact marginals, row means at most $k$
+  & $\sqrt{2kH}$ & Theorem~\ref{thm:two}\\
+Signing rows of absolute mass at most $k$
+  & $\sqrt{2kH}$ & Theorem~\ref{thm:sign}\\
+Approximating a point of a hull in $[0,1]^m$ by $k$ terms
+  & $\sqrt{H/(2k)}$ & Theorem~\ref{thm:carath}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, when $k$ is near $\sqrt m$, a sampling bound
+$\sqrt{\log m/(2k)}$ for the loss of a sparse strategy exceeds the
+sharp leading term by a factor tending to $\sqrt2$.
+Corollary~\ref{cor:game} gives the game formulation.
+Proposition~\ref{prop:exact} gives an exact infinite family,
+including a worst additional loss of $4/7$ for two choices
+among seven against seven replies.
+Corollary~\ref{cor:gamesigns} concerns binary covering codes.
+
+\paragraph{Previous bounds for covers.}
+For unit costs and common demand, Nasz\'odi and Polyanskii
+\cite[Theorem 1.1]{np} give a greedy upper bound in terms of
+the maximum column sum. For comparison, bound that sum by $m$
+and choose their parameter $1/\alpha$ where
+$k(\alpha-1-\log\alpha)=\log m$. Their estimate implies
+\[
+                G_m^{\rm unit}(k)\le
+                \alpha+\frac{1}{k(1-1/\alpha)} .
+\]
+Indeed the factor $1-\alpha^{-k}$ may be bounded by one.
+This already gives the upper leading term when $\log k=o(\log m)$.
+The change from $\log m$ to $\log(m/k)$ affects even the leading
+excess for polynomially growing $k$.
+
+Deterministic rounding for weighted covering has a long history.
+Srinivasan \cite[Theorem 5.7 and Section 5.3]{sri} obtains bounds
+in terms of the maximum column support and minimum demand.
+Chen, Harris and Srinivasan
+\cite{chs} and Chekuri and Quanrud \cite{cq} obtain algorithmic
+bounds sensitive to column sparsity. The lower bound in
+\cite[Proposition 5.7]{chs} for unrestricted repetitions gives
+$\gamma/(1-e^{-\gamma})$ in the fixed positive $\gamma$ limit above,
+which at $\gamma=1$ is about $1.582$. The support bounds of
+Klein and Young \cite[Lemma 10]{ky} give another route to lower
+bounds via random matrices. The proof here counts integer multisets and keeps the large-deviation exponent. Our result
+estimates an extremal LP ratio by row count. It gives no
+inapproximability result or bound for capped multiplicities.
+
+\paragraph{Method.}
+A small coverage reserve allows a few rows to become tight.
+A product potential measures this risk. A concave penalty supplies
+directions of negative curvature until few variables remain free.
+Projections preserve cost and all tight rows. For small demands
+the two-coordinate step uses the same concavity as the Chernoff
+estimators in pipage rounding \cite[Claim 3.4]{ho}. The descent is related
+to spectral methods in discrepancy \cite[Lemmas 13--14]{bg} and
+constrained rounding \cite[Section 2.3]{bansal}. The last step uses
+a rectangular discrepancy bound. Appendix~\ref{app:round} gives
+a rational implementation to make the bit complexity explicit.
+
+\paragraph{Disclosure on AI Use.}
+OpenAI Codex (GPT-6) developed the mathematical statements,
+proofs, rounding algorithms and examples, searched the literature,
+drafted the text, and wrote and tested the verification code.
+The checks use no external data. They include constructed inputs
+for individual steps of the algorithms and do not enter the proofs.
+
+\input{upper}
+\input{descent}
+\input{lower}
+\input{beyond}
+\input{twoupper}
+\input{twotails}
+\input{sign}
+\input{carath}
+\input{carathlower}
+\input{games}
+\input{bridge}
+\input{period}
+\input{rounding}
+
+\bigskip
+\begin{thebibliography}{99}
+\bibitem{alth} I. Alth\"ofer,
+\href{https://doi.org/10.1016/0024-3795(94)90357-3}{On sparse approximations to randomized strategies and convex combinations},
+Linear Algebra Appl. \textbf{199} (1994), 339--355.
+\bibitem{bansal} N. Bansal,
+\href{https://theoryofcomputing.org/articles/v020a006/}{On a generalization of iterated and randomized rounding},
+Theory Comput. \textbf{20} (2024), article 6, 1--23.
+\bibitem{bg} N. Bansal and S. Garg,
+\href{https://arxiv.org/abs/1611.01805}{Algorithmic discrepancy beyond partial coloring},
+arXiv:1611.01805.
+\bibitem{bazzi} L. Bazzi,
+\href{https://arxiv.org/abs/1707.06628}{On the covering radius of small codes versus dual distance},
+arXiv:1707.06628.
+\bibitem{bprs} B. Bollob\'as, D. Pritchard, T. Rothvo\ss{} and A. Scott,
+\href{https://arxiv.org/abs/1009.6144}{Cover-decomposition and polychromatic numbers},
+SIAM J. Discrete Math. \textbf{27} (2013), 240--256.
+\bibitem{cv} R. Carr and S. Vempala,
+\href{https://doi.org/10.1002/rsa.10033}{Randomized metarounding},
+Random Structures Algorithms \textbf{20} (2002), 343--352.
+\bibitem{cq} C. Chekuri and K. Quanrud,
+\href{https://arxiv.org/abs/1807.11538}{On approximating (sparse) covering integer programs},
+arXiv:1807.11538.
+\bibitem{chs} A. Chen, D. G. Harris and A. Srinivasan,
+\href{https://www.cs.umd.edu/~srin/PDF/2020/lll-covering.pdf}{Partial resampling to approximate covering integer programs},
+\href{https://arxiv.org/abs/1507.07402}{arXiv:1507.07402}.
+\bibitem{fht} A. Fedotov, P. Harremo\"es and F. Tops{\o}e,
+\href{https://doi.org/10.1109/TIT.2003.811927}{Refinements of Pinsker's inequality},
+IEEE Trans. Inform. Theory \textbf{49} (2003), 1491--1498.
+\bibitem{gs} S. Ginsburg and E. H. Spanier,
+\href{https://doi.org/10.2140/pjm.1966.16.285}{Semigroups, Presburger formulas, and languages},
+Pacific J. Math. \textbf{16} (1966), 285--296.
+\bibitem{gkp} D. Gordon, G. Kuperberg and O. Patashnik,
+\href{https://arxiv.org/abs/math/9502238}{New constructions for covering designs},
+arXiv:math/9502238.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver,
+\href{https://doi.org/10.1007/978-3-642-97881-4}{Geometric Algorithms and Combinatorial Optimization},
+Springer, 1988.
+\bibitem{hhs} J. Hall, D. Horsley and D. R. Stinson,
+\href{https://doi.org/10.1007/s10623-024-01418-6}{Bounds on data limits for all-to-all comparison from combinatorial designs},
+Des. Codes Cryptogr. \textbf{92} (2024), 2863--2879.
+\bibitem{ho} N. J. A. Harvey and N. Olver,
+\href{https://arxiv.org/abs/1307.2274}{Pipage rounding, pessimistic estimators and matrix concentration},
+arXiv:1307.2274.
+\bibitem{hl} T. Hofmeister and H. Lefmann,
+\href{https://doi.org/10.1016/0024-3795(94)00175-8}{Computing sparse approximations deterministically},
+Linear Algebra Appl. \textbf{240} (1996), 9--19.
+\bibitem{kantor} W. M. Kantor,
+\href{https://doi.org/10.1016/S0195-6698(03)00109-4}{Variations on the Dembowski--Wagner theorem},
+European J. Combin. \textbf{25} (2004), 239--241.
+\bibitem{ky} P. Klein and N. E. Young,
+\href{https://doi.org/10.1137/12087222X}{On the number of iterations for Dantzig--Wolfe optimization and packing-covering approximation algorithms},
+SIAM J. Comput. \textbf{44} (2015), 1154--1172.
+\bibitem{ly} R. Lipton and N. E. Young,
+\href{https://arxiv.org/abs/cs/0205035}{Simple strategies for large zero-sum games with applications to complexity theory},
+arXiv:cs/0205035.
+\bibitem{mat} J. Matou\v{s}ek,
+\href{https://doi.org/10.1007/978-3-642-03942-3}{Geometric Discrepancy. An Illustrated Guide},
+Algorithms and Combinatorics 18, Springer, 1999.
+\bibitem{np} M. Nasz\'odi and A. Polyanskii,
+\href{https://arxiv.org/abs/1608.01292}{Approximating set multi-covers},
+arXiv:1608.01292.
+\bibitem{lrr} A. Levy, H. Ramadas and T. Rothvoss,
+\href{https://arxiv.org/abs/1611.08752}{Deterministic discrepancy minimization via the multiplicative weight update method},
+arXiv:1611.08752.
+\bibitem{pv} L. Pesenti and A. Vladu,
+\href{https://arxiv.org/abs/2211.05509}{Discrepancy minimization via regularization},
+arXiv:2211.05509.
+\bibitem{rr} V. Reis and T. Rothvoss,
+\href{https://arxiv.org/abs/2207.03614}{Approximate Carath\'eodory bounds via discrepancy theory},
+arXiv:2207.03614.
+\bibitem{rs} V. Reis and Z. Song,
+\href{https://arxiv.org/abs/2609.34471}{Three standard deviations suffice while one does not},
+arXiv:2609.34471.
+\bibitem{sri} A. Srinivasan,
+\href{https://arxiv.org/abs/cs/0307043}{An extension of the Lov\'asz local lemma, and its applications to integer programming},
+arXiv:cs/0307043.
+\bibitem{sp} J. Spencer,
+\href{https://doi.org/10.2307/2000258}{Six standard deviations suffice},
+Trans. Amer. Math. Soc. \textbf{289} (1985), 679--706.
+\end{thebibliography}
+\end{document}

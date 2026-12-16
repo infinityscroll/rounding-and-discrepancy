@@ -1,0 +1,89 @@
+\section{A random lower bound allowing repetitions}\label{sec:lower}
+
+The obstacle in a random set system is that a cheap integral
+solution may use a few columns many times. We condition on the
+number of hits among a fixed set of distinct columns and use
+equipartitions to handle all possible multiplicities.
+
+\begin{theorem}\label{thm:lower}
+For $H=\log(m/k)$ sufficiently large,
+\[
+       kG_m^{\rm unit}(k)\ge t(k,H-10\log H).
+\]
+An instance with at most $m$ sets suffices.
+\end{theorem}
+
+\begin{proof}
+Put $b=t(k,H-10\log H)$, $r=\lceil H^3\rceil$,
+$T=r\max\{1,k-1\}$, $d=\lceil mb/T\rceil$, $p=d/m$, and $\mu=Tp$.
+All estimates below are uniform in $k$. Since
+$I(k,b)=\int_k^b (z-k)/z\,dz\ge (b-k)^2/(2b)$, we have
+\[
+ b-k=O(\sqrt{kH}+H),\qquad
+ 0\le\mu-b<T/m=O(H^3e^{-H}),\qquad p=O(H^{-2}).
+\]
+In particular $T<m$ and $0<d<m$ for large $H$.
+
+Independently for each of the $m$ rows, choose a uniform $d$-subset of
+the $m$ columns to receive ones. The constant vector $k/d$ is feasible
+for the LP at cost $k/p$. We show that with positive probability no
+integer solution costs at most $T$. It suffices by monotonicity to
+exclude vectors of cost exactly $T$.
+
+Fix such a vector and pad its support with zero coordinates to a set of
+$T$ distinct columns. Let $S$ count the ones of a random row in these
+columns. Conditional on $S=s$, their locations are a uniform $s$-subset.
+When $k\ge2$, partition the $T$ columns uniformly into $r$ blocks of size
+$k-1$. Their average vector weight is $T/r=k-1$, so at least one block
+has weight at most $k-1$. A uniform block, and hence also a uniform
+$s$-subset obtained by subsampling that block for $s\le k-1$, has weight
+less than $k$ with probability at least $1/r$. For $k=1$, $S=0$ forces
+failure. Thus in all cases the row failure probability $q$ satisfies
+\[
+ q\ \ge\ r^{-1}\Pr(S\le k-1).
+\]
+
+We estimate this tail on the integers
+$s=k-1-j$, $0\le j\le \lfloor\sqrt{k/H}\rfloor$.
+Write $B_N(a)=\Pr(\mathrm{Bin}(N,p)=a)$. Conditioning independent
+Bernoulli trials on their total gives
+\[
+ \Pr(S=s)=B_T(s)\frac{B_{m-T}(d-s)}{B_m(d)}.
+\]
+For $0\le a\le N/2$, Stirling's inequalities give, with absolute
+comparison constants,
+\[
+ B_N(a)\asymp
+ (a+1)^{-1/2}\exp\{-I(a,Np)-I(N-a,N(1-p))\}.
+\]
+This includes $a=0$ directly. Here $\mu-s=O(\sqrt{kH}+H)$ and
+$d\ge mk/T\ge m/r$. Hence $d-s\sim d$, and the two exponents
+in the numerator of the ratio sum to
+$O((\mu-s)^2/d)=O(H^5 e^{-H})$, using
+$I(a,b)\le(a-b)^2/b$. Both denominator exponents vanish, so the ratio
+is bounded below by a positive constant. Likewise
+$I(T-s,T-\mu)=O((\mu-s)^2/T)=O(1/H)$.
+
+Finally $I(k,\mu)\le H-10\log H+o(1)$ since the derivative in the
+second argument is at most one. For $k\ge2$, $s\ge k/2$ and
+\[
+ I(s,\mu)-I(k,\mu)
+ =\int_s^k\log(\mu/z)\,dz
+ \le (1+j)\log(\mu/k)+O((1+j)^2/k)
+ \le \log H+O(1).
+\]
+Indeed, when $k<H$ we have $j=0$ and $\mu/k=O(H)$, while for
+$k\ge H$ we have $\log(\mu/k)=O(\sqrt{H/k})$.
+For $k=1$ the difference is $1+\log\mu\le\log H+O(1)$.
+Consequently each displayed mass is at least
+$c k^{-1/2}e^{-H}H^9$ for an absolute $c>0$. Summing at least
+$\sqrt{k/H}$ masses and dividing by $r$ yields
+$q\ge c' e^{-H}H^{11/2}$ for some $c'>0$.
+
+There are $\binom{m+T-1}{T}$ vectors to exclude, with logarithm at most
+$T\log(e(m+T)/T)=O(kH^4)$. Independence across rows bounds each
+success probability by $\exp(-mq)\le\exp(-c'kH^{11/2})$.
+The union bound therefore gives the desired instance. Duplicate
+columns can be merged since multiplicities are unrestricted. Its gap times
+$k$ exceeds $kT/(k/p)=\mu\ge b$.
+\end{proof}

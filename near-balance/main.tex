@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor,fancyvrb}
+\definecolor{ink}{HTML}{164F5A}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdftitle={The size of a hypergraph without a nearly balanced coloring},pdfauthor={}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Nearly balanced colorings of uniform hypergraphs}}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\parskip}{2.2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{ink}PREPRINT\hfill 15 December 2026}
+\par\smallskip\hrule\bigskip
+{\LARGE\bfseries\noindent The size of a hypergraph without a\\[2pt]nearly balanced coloring\par}
+\begin{abstract}
+Let $m_k(2k+r)$ be the fewest sets of size $2k+r$ that cannot be
+colored with at least $k$ vertices of each of two colors per set.
+For fixed $r$ we prove that this minimum has order
+$1+\log q/\log\log(3q)$, where $q$ is the first positive integer
+dividing none of $k,k+1,\ldots,k+r$. The proof also gives the order
+for an arbitrary number of colors and for two colors on a prescribed
+number of vertices. When $r$ grows we determine the minimum up to
+factors polynomial in $r+2$, uniformly in $k$. In particular,
+increasing $k$ by $(r+2)^2$ can reduce the minimum from
+$\exp(r/e+O(\log r))$ to polynomial in $r$ while preserving $q=r+2$.
+At slack one we classify the obstructions with seven sets, allowing
+the set sizes to be arbitrary odd integers. For a common size $N$
+the minimum is seven exactly when $N\equiv3\pmod6$ or
+$N\equiv5\pmod8$. We also determine it for a further collection of
+sizes where eight sets are necessary and sufficient. Together these
+results give the exact answer on a set of relative density $69/77$
+among the odd integers.
+We encode integers by signed equations and use pairwise independent
+choices of equal-sized blocks to make the equations hold exactly in
+a coloring that allows errors.
+\end{abstract}
+
+\section{The arithmetic of near balance}
+
+How many sets of the same odd size does it take to prevent a
+red-blue coloring in which the two counts differ by one on every set?
+Increasing the size by two can change the answer from arbitrarily
+large to exactly seven. Take $L=t!$ for $t\ge3$. At size $2L+1$
+the threshold tends to infinity with $t$, since every integer
+through $t$ divides $L$ (Theorem~\ref{thm:fixed}). At size $2L+3$
+the threshold is seven, as it is for every odd multiple of three
+(Theorem~\ref{thm:six}).
+
+More generally, let $m_k(N)$ be the smallest number of edges in an
+$N$-uniform hypergraph for which no red-blue coloring gives every edge
+at least $k$ vertices of each color. This is the extremal problem for
+Property $B_k$ \cite[Section 7.4]{rc}. At $N=2k+r$ a coloring works
+if and only if each signed imbalance, the number of red vertices minus
+the number of blue vertices, lies in $[-r,r]$. All parameters are
+integers, $k\ge1$ and $r\ge0$. Write
+\[
+ Q(k,t)=\min\{d\ge1:\ d\nmid b\text{ for every integer }b\in[k,k+t]\},
+ \qquad F(x)=1+\frac{\log x}{\log\log(3x)}\quad(x\ge2).
+\]
+Logarithms are natural unless indicated otherwise. The function $F$ is
+increasing. The sign of its derivative is that of
+$\log y-1+(\log 3)/y$ at $y=\log(3x)$, which is positive.
+
+\begin{theorem}\label{thm:fixed}
+For fixed $r\ge0$ and all $k\ge1$,
+\[
+             m_k(2k+r)\asymp_r F(Q(k,r)).
+\]
+More generally, let $m_{k,p}(pk+r)$ denote the minimum when every edge
+must contain at least $k$ vertices of each of $p$ colors. Then
+\[
+ m_{k,p}(pk+r)\asymp_r F\bigl(Q(k,\lfloor r/(p-1)\rfloor)\bigr)
+                    \qquad(p\ge2).
+\]
+Here $X\asymp_r Y$ means that their ratio is bounded above and below
+by positive constants depending only on $r$, independently of $p$.
+\end{theorem}
+
+The two-color statement for $r=0$ gives the order proposed in
+\cite[Conjecture 7.3.5]{rc}. Alon, Kleitman, Pomerance, Saks and
+Seymour \cite{ak} proved unboundedness and the lower bound for that
+case. Cherkashin and Petrov \cite{cp} gave a logarithmic upper bound
+in the least non-divisor and proposed matching the earlier lower
+bound. The least non-divisor of $2k$ lies between that of $k$ and
+twice that value. For fixed $r$, their product construction
+\cite[Section 4]{cp} gives $O_r((\log\log k)^{r+1})$ edges.
+To keep the parity explicit, start from even uniformity nearest to
+$N/(r+1)$. Among $2r+1$ disjoint copies, some $r+1$ have bad edges
+of the same sign. Their union has absolute imbalance at least $2(r+1)$.
+Adjusting at most $r+1$ vertices leaves absolute imbalance at least
+$r+2$ by parity. The next corollary gives the sharp order of the maximum.
+\begin{corollary}\label{cor:maximum}
+As $X$ tends to infinity,
+\[
+     \max_{1\le k\le X}m_k(2k+r)
+          \asymp_r \frac{\log\log X}{\log\log\log X}.
+\]
+\end{corollary}
+\begin{proof}
+Write $L(n)=\lcm(1,\ldots,n)$. We use $L(n)\ge2^{n-1}$.
+Indeed $n\binom{n-1}{i}$ divides $L(n)$, since the valuation
+difference for the factorials contributes at most one per prime
+power up to $n$. Compare the largest binomial coefficient to the average.
+For $q=Q(k,t)$ we therefore have
+\begin{equation}\label{eq:lcm}
+       2^{q-2}\le L(q-1)\le\prod_{i=0}^{t}(k+i)\le(k+t)^{t+1}.
+\end{equation}
+This gives the upper bound. For the lower bound take
+$k=\lfloor\sqrt{\log X}\rfloor!$. Then $k\le X$ for large $X$ and
+$q>\lfloor\sqrt{\log X}\rfloor$.
+\end{proof}
+
+\paragraph{Two further regimes.}
+For two colors and fixed $r$, Theorem~\ref{thm:vertices} gives the
+order for every prescribed number of vertices. In particular it
+covers both parities of the balanced coloring parameter of
+Gerbner and Vizer \cite{gv}. A family forcing an unbalanced set
+also occurs in the majority query problem of Eppstein and Hirschberg
+\cite[Theorem 1]{eh}. For odd uniformity their construction uses
+at most $N+3\log_2 N+4$ sets. Theorem~\ref{thm:profile} treats all
+$k,r$ simultaneously, estimating $\log m_k(2k+r)$ to additive error
+$O(\log(r+2))$. This separates a contribution from random coloring
+from the arithmetic of several intervals around $k$.
+Corollary~\ref{cor:single} reduces both estimates to the least
+non-divisor of one explicitly chosen integer and its distance
+from the allowed interval.
+
+\paragraph{Method.}
+In the lower bound the same color can be made to occur equally often
+on every edge, with its count chosen after seeing the incidence
+matrix. In the upper bound, an integer $q$ is represented by
+$O(F(q))$ equations with coefficients in $\{0,1,-1\}$. Orthogonal
+sign columns allow one to multiply by a large base at many positions
+at once. To use these equations when an edge may have nonzero
+imbalance, we need the same copies to behave consistently across
+all equations. A variance argument bounds the \emph{total} number
+of exceptional copies, regardless of the length of the system.
+A repeated comparison then forces integer equality.
+
+\paragraph{The exact small obstruction problem.}
+Theorem~\ref{thm:seven} describes all seven-set obstructions by three
+forms derived from the Fano plane. The case $N=3$ is classical
+\cite[Section 8.1.1]{rc}. For arbitrary parities, Bernstein et al.\
+\cite[Section 4]{bern} list obstructions on four sets and discuss
+computational evidence for completeness. Our classification requires
+odd sizes and includes an exact vertex threshold. Its converse uses
+a finite covering computation. The six-set bound and the constructions
+for seven and eight sets are proved by hand.
+
+\paragraph{Methodology and data access.}
+OpenAI Codex (GPT-6) developed the mathematical arguments, searched
+the literature, prepared this draft and wrote and tested the programs.
+The Python calculation needed for Theorem~\ref{thm:seven}
+is reproduced in Appendix~\ref{app:boxes}. Separate C++ and Python
+checks, inputs and logs accompany this draft. No outside dataset
+is required.
+
+\input{fixed}
+\input{vertices}
+\input{profile}
+\input{single}
+\input{consequences}
+\input{six}
+\input{seven}
+\input{eight}
+
+\input{rounding}
+
+\input{boxappendix}
+
+\begin{thebibliography}{9}
+\bibitem{ak} N. Alon, D. J. Kleitman, C. Pomerance, M. Saks and P. Seymour,
+\href{https://math.dartmouth.edu/~carlp/alonetal.pdf}{The smallest $n$-uniform hypergraph with positive discrepancy},
+Combinatorica \textbf{7} (1987), 151--160.
+\bibitem{bern} P. Bernstein, C. Bortner, S. Coskey, S. Li and C. Simpson,
+\href{https://arxiv.org/abs/1611.01542}{The set splittability problem},
+Australas. J. Combin. \textbf{75} (2019), 190--209.
+\bibitem{cp} D. Cherkashin and F. Petrov,
+\href{https://doi.org/10.1016/j.jctb.2019.04.001}{On small $n$-uniform hypergraphs with positive discrepancy},
+J. Combin. Theory Ser. B \textbf{139} (2019), 353--359.
+\bibitem{eh} D. Eppstein and D. S. Hirschberg,
+\href{https://arxiv.org/abs/1512.06488}{From discrepancy to majority},
+Algorithmica \textbf{80} (2018), 1278--1297. Theorem numbering follows the preprint.
+\bibitem{gv} D. Gerbner and M. Vizer,
+\href{https://doi.org/10.46298/dmtcs.7084}{On non-adaptive majority problems of large query size},
+Discrete Math. Theor. Comput. Sci. \textbf{23} (2021), no.~3.
+\bibitem{rc} A. M. Raigorodskii and D. D. Cherkashin,
+\href{https://doi.org/10.1070/RM9905}{Extremal problems in hypergraph colourings},
+Russian Math. Surveys \textbf{75} (2020), 89--146.
+\end{thebibliography}
+\end{document}

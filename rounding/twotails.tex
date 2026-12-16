@@ -1,0 +1,56 @@
+\subsection{Sharpness for two-sided rounding}
+
+\begin{theorem}\label{thm:twolower}
+For $H=\log(m/k)$ sufficiently large, let $a\ge k$ solve
+$I(a,k)=H-10\log H$. There exist a binary $m$ by $n$ matrix $A$
+with $n\le m$ and a constant vector $x\in[0,1]^n$ with
+$Ax=k\mathbf1$ and integer $T=\mathbf1^\top x$ such that
+\[
+ z\in\mathbb Z_{\ge0}^n,\quad \mathbf1^\top z\ge T
+ \quad\Longrightarrow\quad
+ \max_i (A(z-x))_i\ge\lceil a\rceil-k .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $L=\lceil a\rceil$, $r=\lceil H^3\rceil$, $T=rL$,
+$N=\lfloor m/T\rfloor$, $n=NT$ and $d=kN$.
+Since $I(a,k)=\int_k^a\log(v/k)\,dv\ge(a-k)^2/(2a)$, we have
+$a-k=O(\sqrt{kH}+H)$ and $T=O(kH^4)=o(m)$ uniformly in $k$.
+Thus $n\sim m$ and $d\gtrsim m/H^4$. Choose each row independently
+as the indicator of a uniform $d$-subset of the $n$ columns.
+Taking $x=\mathbf1/N$ gives both required equalities.
+
+By trimming it suffices to treat vectors $z$ of total weight $T$.
+Pad the support to $T$ distinct columns and let $S$ count the ones
+among them in a random row. A uniform partition of these columns
+into $r$ blocks of size $L$ has at least one block of weight at
+least $L$, by averaging. A random block extended uniformly to
+$s\ge L$ columns has the uniform $s$-subset law, which is also
+the conditional law of the hits given $S=s$. Hence the probability
+$q$ of row weight at least $L$ is at least $\Pr(S\ge L)/r$.
+
+Take $s=L+j$ for $0\le j\le\lfloor\sqrt{k/H}\rfloor$.
+With $p=d/n=k/T$ and $B_b(u)=\Pr(\mathrm{Bin}(b,p)=u)$, the
+conditioning identity and Stirling bounds from the proof of
+Theorem~\ref{thm:lower} give
+\[
+ \Pr(S=s)=B_T(s)\frac{B_{n-T}(d-s)}{B_n(d)}
+ \ \gtrsim\ (k+H)^{-1/2}\exp\{-I(s,k)\}.
+\]
+Indeed $s\le2L=O(k+H)$, $d-s\sim d$ and $p\le1/r$.
+The conditioning ratio has numerator exponents totaling
+$O((s-k)^2/d)=O(H^6 e^{-H})$ and zero denominator exponents.
+Also $I(T-s,T-k)=O((s-k)^2/T)=O(1/H)$.
+Finally
+\[
+ I(s,k)-I(a,k)\le(1+j)\log(s/k)\le\log H+O(1),
+\]
+since $j=0$ and $s/k=O(H)$ for $k<H$, while
+$\log(s/k)=O(\sqrt{H/k})$ for $k\ge H$.
+There are at least $\max\{1,\sqrt{k/H}\}$ terms, so
+$q\gtrsim e^{-H}H^{11/2}$. The logarithm of the number
+$\binom{n+T-1}{T}$ of vectors is $O(TH)=O(kH^5)$, whereas
+$mq\gtrsim kH^{11/2}$. A union bound using the failure probability
+$(1-q)^m\le e^{-mq}$ for each vector proves the claim.
+\end{proof}

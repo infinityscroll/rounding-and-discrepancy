@@ -1,0 +1,180 @@
+\subsection{A sharp guarantee for small supports in zero-sum games}
+
+\begin{corollary}\label{cor:game}
+Let a minimizing player choose a distribution on the columns of
+an $m$ by $m$ matrix with entries in $[0,1]$. The opponent sees
+the distribution and chooses a row to maximize expected loss.
+The worst increase $g$ in the value caused by restricting the first
+player to at most $k$ columns satisfies
+$kJ(g)=H+O(\log H)$ and hence $g\sim J^{-1}(H/k)$ as $H\to\infty$. The same holds when the player must use
+a uniform distribution on a multiset of $k$ columns.
+\end{corollary}
+\begin{proof}
+Approximate the payoff vector of an optimal strategy by
+Theorem~\ref{thm:carath}. Conversely, the construction in
+Theorem~\ref{thm:carathlower} has $n\le m$ columns for large $H$.
+Duplicate columns to reach $m$. Uniform play on the original
+list gives loss $p$ against every row, while every strategy on
+at most $k$ columns has some row with loss at least
+$p+J^{-1}((H-10\log H)/k)$.
+\end{proof}
+The classical sampling guarantee of Lipton and Young
+\cite[Theorem 2]{ly} uses $\log m$ in the squared error bound.
+Klein and Young \cite[Corollary 2]{ky} study small supports
+under a multiplicative approximation requirement.
+
+\begin{corollary}\label{cor:saturate}
+For $H/k\to\infty$ the two approximation errors and the two
+game losses $e$ above each satisfy
+\[
+                         1-e\sim m^{-1/k}.
+\]
+\end{corollary}
+\begin{proof}
+In the sampling argument for $d>1/2$ at most one of the two
+tests for each row can be violated. Thus for large $H/k$ one
+has $E_m^{\rm eq}(k)\le J^{-1}((\log m)/k)$ by taking $d$
+decreasing to this value from above. For $d>1/2$,
+\[
+ d\log(1/(1-d))-\mathcal H(d)\le J(d)\le\log(1/(1-d)),
+\]
+where $\mathcal H$ denotes binary entropy in nats. The lower
+estimate uses $p+d\ge d$ and $p\le1-d$, the upper uses
+$p=1-d$. Thus $J(d)=-\log(1-d)+o(1)$ as $d\to1$.
+
+For the other direction use the classical projective covering
+construction \cite[Section 3]{gkp}. Write $X=m^{1/k}$ and choose
+a prime $q\le X-2$ with $q\sim X$ by the prime number theorem.
+In projective $k$-space over the field of order $q$, use the
+points as columns and the hyperplanes as rows, with entries
+given by incidence. There are $1+q+\cdots+q^k\le(q+2)^k\le m$
+of each, by counting nonzero vectors and linear forms modulo
+scalars. Each row has uniform mean
+$(q^k-1)/(q^{k+1}-1)\sim1/q$. Every $k$ points belong to a
+hyperplane, since $k$ vectors span a proper subspace in dimension
+$k+1$. Thus every strategy using at most $k$ points has a row
+of value one. Pad with duplicate rows and columns for games and
+with duplicate rows for convex approximation. This proves the
+matching estimate for both weight conventions.
+\end{proof}
+
+\subsection{An exact family of finite games}
+
+The extreme small-support problem has a useful interpretation.
+For a probability space on a finite set of columns, consider
+$m$ subsets of columns such that every $k$ columns, allowing
+repetitions, lie together in at least one subset. Write $\tau$
+for the smallest possible maximum subset probability, optimizing
+both the space and the subsets. Equivalently use a distribution on
+a family of subsets of $[m]$ in which any $k$ members have a common
+element, and minimize the largest marginal. This equivalence labels
+each column by the set of rows containing it. A minimum exists,
+since equal labels can be pooled and the set of labels is finite.
+For $k=2$ this is the data limit for all-to-all comparison
+studied in \cite{hhs}.
+
+\begin{proposition}\label{prop:exact}
+If $\tau\le\min(1/k,1/2)$, then $E_m(k)$, $E_m^{\rm eq}(k)$ and
+both worst game losses in Corollary~\ref{cor:game} all equal
+$1-\tau$. In particular, for a prime power $q\ge k$ put
+$N_j=1+q+\cdots+q^j$. At $m=N_k$ all four errors are exactly
+\[
+                         1-\frac{N_{k-1}}{N_k}.
+\]
+For seven actions on each side and support size two the worst
+additional loss is $4/7$.
+\end{proposition}
+\begin{proof}
+Use a family attaining $\tau$. It suffices to retain at most
+$m$ labels. Indeed maximize the total of nonnegative column
+weights subject to mass at most one in each row. The optimum
+is $1/\tau$ by scaling, is finite because every column lies
+in a row, and has a basic solution on at most $m$ columns.
+Normalize it. In the binary incidence matrix the resulting
+target vector has entries at most $\tau$, while any mixture
+of at most $k$ columns has an entry one. This gives all the
+lower bounds, using duplicate columns if necessary for games.
+
+For the upper bounds write $t=\tau$ and consider any target
+distribution $x$. For each coordinate consider its values on
+the columns and also their complements. At most one of the
+two tests has mean $p<t$. Every other test automatically has
+upward error at most $1-t$. If a test of mean $p<t$ exceeds
+$p+1-t$ on the average of $k$ draws, then each draw belongs to
+\[
+              B=\{j:v'_j>1-k(t-p)\}.
+\]
+Indeed the total deficit from one is less than $k(t-p)$.
+If $p=0$ ignore zero-probability columns. Otherwise $B$ has
+probability strictly below $t$, since
+$p/(1-k(t-p))\le t$ by $kt\le1$ and the threshold is strict.
+These at most $m$ sets cannot cover all $k$-tuples by definition
+of $\tau$. An uncovered tuple suffices. For games take an optimal
+strategy as the target.
+
+At $m=N_k$ the projective construction in
+Corollary~\ref{cor:saturate} gives $\tau\le t=N_{k-1}/N_k<1/q$.
+For the reverse, suppose all $m$ sets have probability less than
+$t$. Choose a supported draw minimizing the number of sets still
+containing all draws made so far. The first draw leaves fewer
+than $N_{k-1}$ sets by averaging. From fewer than $N_j$ sets,
+$j\ge1$, the expected number left by another draw is at most
+$t(N_j-1)=tqN_{j-1}<N_{j-1}$. After $k$ draws no set remains.
+This proves the reverse bound and gives a greedy implementation
+for the finite family.
+\end{proof}
+
+\begin{corollary}\label{cor:rigidity}
+For integers $q\ge k\ge2$ and $m=N_k$, all four errors are at
+most $1-N_{k-1}/N_k$. Equality in any of them holds precisely
+when a projective plane of order $q$ exists if $k=2$, and
+precisely when $q$ is a prime power if $k\ge3$.
+\end{corollary}
+\begin{proof}
+Write $a=N_{k-1}$, $b=N_{k-2}$ and $t=a/m$.
+The greedy argument of Proposition~\ref{prop:exact} gives
+$\tau\ge t$ without the prime power hypothesis. Its upper proof
+works with any threshold at most $\min\{\tau,1/k,1/2\}$.
+Since $t<\min(1/k,1/2)$, equality requires $\tau=t$, which
+also suffices. For $k=2$ this is exactly the data limit criterion
+of Hall, Horsley and Stinson \cite[Theorem 1.4(a)]{hhs}.
+For $k\ge3$ the prime power case was proved above.
+
+Suppose $k\ge3$ and $\tau=t$. Take an optimal distribution on
+at most $m$ labels, viewed as blocks on $[m]$. Any $r$ positive
+blocks, $1\le r\le k$, have intersection of size at least
+$N_{k-r}$. To see this, start at $r=k$ and add a random block
+to a fixed list of $r-1$ blocks. If their intersection has size
+$u$, then $tu\ge N_{k-r}$ by expectation, hence
+$u>qN_{k-r}$ and the induction follows. As the expected block
+size is at most $mt=a$, all positive blocks have size $a$ and
+every point has marginal $t$. For each positive block $S$ of
+probability $x_S$, intersecting with a random block gives
+\[
+            a^2/m\ge b+(a-b)x_S.
+\]
+Since $a^2-mb=a-b$, all $x_S\le1/m$. Thus we have $m$ equally
+likely blocks with every two distinct blocks meeting in exactly
+$b$ points. This is a symmetric design. Indeed the square incidence
+matrix with blocks as rows has both line sums $a$, and its row
+Gram matrix is $(a-b)\mathrm{Id}+b\mathbf1\mathbf1^\top$.
+It is invertible and commutes with this Gram matrix, so the
+column Gram matrix is identical.
+
+Fix two distinct blocks with intersection $W$. Set $c=N_{k-3}$
+and let $X$ count the points of $W$ in a random block. We have
+$c\le X\le b$, $\mathbb E X=ab/m$ and
+$\mathbb E X(X-1)=b(b-1)b/m$. Substitution gives
+\[
+ \mathbb E[(b-X)(X-c)]
+ = b\big((b+c-1)a-(b-1)b-cm\big)/m=0.
+\]
+Thus $X$ is $c$ or $b$. Exactly $(ab-mc)/(b-c)=q+1$ blocks
+contain $W$. These form the line through our two blocks in
+the dual design, where a line means the intersection of all
+design blocks containing a given pair of points. Every such line
+has size $q+1=(m-b)/(a-b)$. By the Dembowski--Wagner theorem
+in the form recalled by Kantor \cite[p.~239]{kantor}, this dual
+design is projective space. Its dimension is at least three
+since $b>1$. Its order is therefore a prime power.
+\end{proof}

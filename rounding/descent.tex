@@ -1,0 +1,72 @@
+\paragraph{Length and number of steps.}
+Take a step of length parameter $m^{-10}$ along $v$, shortened
+to the first box endpoint or newly tight retained row if necessary.
+Already fixed coordinates do not move. Along this segment the first
+three directional derivatives of the logarithm of each product
+factor have absolute value at most two since $\beta\le1$.
+Each $F_i$ grows by at most $e^{2m\cdot m^{-10}}$ and its third
+derivative has absolute value at most $30m^3$ times its current
+value. As $F$ at the start is at most $m$, the sum contributes at
+most $90m^4$. The third derivative of the penalty is bounded by
+$10m^4$ using $R\ge1$, $|V'|\le m$, $|V''|\le2$ and $V'''=0$.
+Consequently the second derivative stays below $-m^{-2}/2$.
+A step of parameter $0<a\le m^{-10}$ therefore decreases $\Phi$
+by at least $a^2/(4m^2)$, or $m^{-22}/4$ for a full step.
+One can check descent with rationals. For $w=\Delta V/(R+V)$,
+where $V$ is evaluated before the step, we have $|w|\le ma$.
+Replacing $\log(1+w)$ by $w-w^2/2+w^3/3$ overestimates the
+log increment by at most $4|w|^4$ by Taylor's theorem.
+Even after multiplication by $R/(64h)\le m$ this error is less
+than $a^2/(4m^2)$.
+Every shortened step makes a new constraint tight permanently.
+There are at most $3m$ such steps and at most $4m^{23}$ full
+steps since $\Phi$ stays nonnegative. At every step take the
+first eligible direction in a fixed order.
+
+\paragraph{Final rounding.}
+When no coordinate is fractional, return the integral point.
+For $1\le u<4R$ fractional coordinates, apply
+Lemma~\ref{lem:finish} to them alone. For $1\le u\le4R$ the loss
+per row is at most
+\[
+  2048\sqrt{u\log(2m/u)}
+  \le2048\sqrt{4R\log(m/(2R))}
+  \le2048\sqrt{8Rh}<B .
+\]
+Here $4R<m/2$, $\log(m/(2R))\le 2h$ and
+$R\le2^{-38}k/h^2$. Thus each row still receives at least
+$s\rho_i-B\ge b_i$, and the cost is at most $tC/k$.
+
+\subsection{Bit complexity of the updates}\label{sec:bits}
+
+Only integers up to $m$ enter the harmonic sums, with common
+denominator dividing $m!$. The integer parameters and floor square
+roots need no logarithm evaluation. Each retained product uses
+at most $m$ factors and an integer exponent at most $m$.
+Even when $g$ is very large its entries have polynomial binary
+length by the basic-solution determinant bounds.
+
+For clarity, clear the denominators of each linear constraint
+separately. Its coefficients have polynomial bit length and remain
+fixed. On the current free coordinates let $W$ consist of independent
+active normals including the cost if independent, so
+$P=\mathrm{Id}-W^\top(WW^\top)^{-1}W$, with $P=\mathrm{Id}$ for
+an empty list. The projection has polynomial bit length by the
+minor bounds, independently of the size of the current iterate.
+The same is true of a two-coordinate direction in the smaller
+branch, which uses just the cost coefficients.
+
+Write the whole point as $Y/D$ and direction as $U/E$ with common
+positive denominators. A full step of parameter $1/M$ multiplies the
+old denominator by at most $EM$. A step stopped by the integer
+hyperplane $a^\top y=b'$ gives
+\[
+             y'=\frac{Y(a^\top U)+(b'D-a^\top Y)U}{D(a^\top U)} .
+\]
+Thus the denominator bit length grows additively by a polynomial
+at each update. The bounded box controls the numerators as well.
+Comparisons of step lengths, endpoint values in the smaller branch,
+and the first two derivatives in the larger branch therefore use
+rationals of polynomial bit length. No values of the logarithmic
+penalty need to be compared. This proves Theorem~\ref{thm:upper}
+subject to Lemma~\ref{lem:finish}.\hfill$\square$

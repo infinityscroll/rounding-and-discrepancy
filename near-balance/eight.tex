@@ -1,0 +1,86 @@
+\begin{corollary}\label{cor:ground}
+For $N=2k+1$ and $n\ge N$ the equality $D_1(N,n)=7$ holds precisely if
+\[
+ \bigl(N\equiv3\pmod6\ \text{and}\ n\ge7N/3\bigr)
+ \quad\text{or}\quad
+ \bigl(N\equiv5\pmod8\ \text{and}\ n\ge(7N-3)/4\bigr).
+\]
+After isolated vertices are deleted there is one isomorphism type
+from the first congruence and two from the second. Both contributions
+count when $N\equiv21\pmod{24}$.
+\end{corollary}
+\begin{proof}
+In the three forms let $T$ denote the sum of the seven sizes.
+Counting column weights gives union sizes $T/3$, $(T-3)/4$ and
+$(T+m)/4$, respectively. In the uniform case $T=7N$ and the third
+form requires $m=1$. All three choices with their stated multiplicities
+indeed give uniform families. They have distinct union sizes.
+The Fano plane is unique even with one point marked. The lines
+through that point partition the other six into pairs, and the four
+remaining lines are the transversals of one parity after labeling
+the pairs. To see the latter, label any one transversal $000$.
+The three others must each agree with it in exactly one place.
+This proves the count. Add isolated vertices as needed.
+\end{proof}
+
+\section{Eight sets and a density bound}
+
+\begin{theorem}\label{thm:eight}
+Let $N=2k+1$ be outside the two congruences of Theorem~\ref{thm:seven}.
+If for some positive odd $t$ we have
+\[
+        N\in\{5t,\,6t-1,\,6t+1,\,7t-2,\,7t,\,7t+2,\,11t\},
+\]
+then $m_k(N)=8$.
+\end{theorem}
+\begin{proof}
+Only the upper bound remains. First write $N=(7-j)t+\epsilon$
+for $0\le j\le2$ and $|\epsilon|\le2-j$. Fix a Fano point $p$.
+Use six ordinary blocks on the columns $D_i$ for $i\ne p$, each of
+size $t$, and special blocks on $D_p,F_p$ of sizes $N-3t,N-4t$.
+The seven rows all have size $N$. For the eighth row start with
+both special blocks and $j$ ordinary blocks indexed by $J$. The
+size is $N+\epsilon$, so remove $\epsilon$ vertices if positive or
+add $-\epsilon$ unused ordinary vertices if negative.
+
+Let $b,w$ be the imbalances of the two special blocks and let $u_p=b-w$.
+Write $u_i$ for the ordinary imbalances. All $u_i$ and $w$ are odd.
+If the eighth row has imbalance one in absolute value, then
+\[
+       |2w+u_p+\textstyle\sum_{i\in J}u_i|\le 3-j.
+\]
+Put $U=J\cup\{p\}$. For $|w|\ge3$, Cauchy's inequality gives
+\[
+       2\sum_{i\in U}u_i^2\ge
+          \frac{2(2|w|-3+j)^2}{j+1}\ge w^2,
+\]
+the last inequality following by substitution for $j=0,1,2$.
+For $|w|=1$ the same conclusion follows by parity.
+The norm identity in Theorem~\ref{thm:seven} gives
+$\|Du+w\mathbf1\|^2\ge 2(6-j)>7$. This excludes balance on the
+first seven rows.
+
+For $11t$ take eight blocks of sizes $t(3,3,3,1,1,3,5,4)$ and rows
+\[
+\begin{array}{cccc}
+ 11010001 & 01101001 & 00110101 & 00011011\\
+ 10001101 & 01000110 & 10100010 & 11111000 .
+\end{array}
+\]
+Reading left to right, multiply the rows by
+$(4,4,1,1,1,-2,1,-6)$ and sum. The result is $11e_8^\top$.
+Thus if every imbalance were a sign, the last block would have
+absolute imbalance at most $20/11$. By parity it would have zero
+imbalance. Deleting it leaves a Fano plane on the first seven
+rows and first seven odd blocks, a contradiction.
+\end{proof}
+
+The density of odd sizes for which the minimum is exactly seven
+is $1/2$. For eight the lower density is at least $1/2-8/77=61/154$.
+Indeed the uncovered residues modulo $24$ after including $6t\pm1$
+are $1,11,23$. The further conditions $5t$, $7t,7t\pm2$ and $11t$
+leave proportions $4/5$, $4/7$ and $10/11$ independently by the
+Chinese remainder theorem. Thus at most
+$(3/12)(4/5)(4/7)(10/11)=8/77$ of odd sizes remain, in upper
+density. The bounds here make no assertion of optimality at
+those remaining sizes.

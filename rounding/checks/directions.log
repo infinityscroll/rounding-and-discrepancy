@@ -1,0 +1,6 @@
+Moment n=8 m=9 p=4: 26 full, 4 clipped, 4 coordinates fixed
+Moment n=10 m=10 p=3: 34 full, 5 clipped, 5 coordinates fixed
+Product n=14 m=14: row step, length 5/680564733841876926926749214863536422908
+Product n=14 m=14: box step, length 5/510423550381407695195061911147652317181
+Product n=14 m=14: full step, length 1/289254654976
+PASS (exact local checks only)

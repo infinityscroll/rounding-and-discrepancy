@@ -1,0 +1,147 @@
+\section{Two-sided rounding with exact marginals}\label{sec:two}
+
+Suppose we must preserve each coordinate in expectation and control
+both shortages and excesses in every outcome. For
+$A\in[0,1]^{m\times n}$ and $x\in[0,1]^n$ with $Ax\le k\mathbf1$,
+let the required error be the least $d$ for which there is a random
+$Z\in\{0,1\}^n$ with
+\[
+       \mathbb E Z=x,\qquad \|A(Z-x)\|_\infty\le d
+       \quad\text{almost surely}.
+\]
+Let $W_m(k)$ be the supremum of this error over all such $A,x,n$.
+Write $a(k,r)\ge k$ for the solution of $I(a(k,r),k)=r$. The
+variable in the rate function has changed from the mean to the
+threshold.
+
+\begin{theorem}\label{thm:two}
+For $H=\log(m/k)$ sufficiently large, uniformly in $k$,
+\[
+ a(k,H-10\log H)-k\ \le\ W_m(k)
+          \le\ a(k,H+5\log H+90)-k.
+\]
+For rational data a distribution attaining the upper guarantee,
+with rational weights on at most $n+1$ outcomes, can be computed
+deterministically in polynomial time.
+\end{theorem}
+
+In the example of Theorem~\ref{thm:twolower}, some outcome has
+$\mathbf1^\top Z\ge\mathbf1^\top x$ by averaging. This gives the
+lower bound. For the upper bound we first reduce exact marginals
+to signed costs.
+
+\begin{lemma}\label{lem:decompose}
+Let $x\in[0,1]^n$ and $S\subseteq\{0,1\}^n$. Suppose that for every
+$c\in\R^n$ one can find $z\in S$ with $c^\top z\ge c^\top x$.
+Then $x$ is a convex combination of at most $n+1$ members of $S$.
+For rational $x$ a polynomial-time oracle for rational $c$ suffices
+to construct such a combination in polynomial time.
+\end{lemma}
+\begin{proof}
+Existence follows by separation and Carath\'eodory's theorem.
+For rational $x$ write $x=X/Q$ with $X$ integral and $Q$ the product
+of the input denominators. For
+$z\in S$ put $r_z=X-Qz$. For any nonempty list $U$ of outcomes
+whose convex hull misses $x$, strict separation and scaling give
+$r_z^\top d\ge2$ for all $z\in U$. Minimize $t$ subject to these
+inequalities and $-t\le d_j\le t$. An optimal vertex exists since
+the optimal face is compact. Cramer's rule gives
+$t\le T=(n+1)!(2Q)^{n+1}$. Hence the ball of radius $1/(2nQ)$
+about this $d$ lies in the ball of radius $2nT$ about zero and
+satisfies $r_z^\top d'\ge1$ at every point $d'$ for all $z\in U$.
+
+Start the rational central-cut ellipsoid method
+\cite[Theorem 3.2.1]{gls} with the larger ball. At each center $c$
+record the oracle answer $z$. If $r_z=0$ we are done. Otherwise
+retain the half through $c$ given by $r_z^\top(d'-c)\ge0$.
+It contains every $d'$ with $r_z^\top d'\ge1$ since $r_z^\top c\le0$.
+After polynomially many cuts the enclosing volume is smaller than
+the volume of the smaller ball, as the logarithm of the radius ratio
+and the bit lengths of the cut normals are polynomial. In dimension
+one use interval bisection. If the hull of the recorded list missed
+$x$, the preceding ball for that list would have survived every cut.
+Solve the rational LP for convex weights on the list and take a
+basic solution to obtain the asserted support bound.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:two}]
+Fix $c\in\R^n$. Maximize $c^\top y$ on $Ay=Ax$, $0\le y\le1$ and
+take a vertex optimum. Fix its integral coordinates and restrict
+to the at most $m$ remaining ones. Denote their starting values by
+$y^0$, the restricted matrix again by $A$, and put $b_i=A_i y^0$.
+Then $0\le b_i\le k$ and all subsequent row changes are measured
+from $b_i$.
+
+\paragraph{Choice of threshold.}
+Use $L,h,l$ of Section~\ref{sec:upper} with $H\ge1002$.
+Take the first integer $v\in[k,m]$ for which
+$J_+(v)=vL(mk,mv)-v+k\ge h+2l+80$. Indeed,
+$0\le I(v,k)-J_+(v)\le v/(mk)\le1$ by integral comparison,
+and $I(m,k)=m(H-1)+k$. Thus
+\[
+ I(v,k)>H+2\log H+70,\qquad I(v-1,k)<H+2\log H+81<1.1H .
+\]
+Put $D=v-k$, $w=v/k$ and $\theta=\log w$. Since
+$I(u,k)=\int_k^u\log(z/k)\,dz\ge(u-k)^2/(2u)$ for $u\ge k$,
+\[
+                  D\le1+2.2H+\sqrt{2.2kH}.
+\]
+
+\paragraph{Band constraints.}
+Use both products for each row,
+\[
+ \begin{aligned}
+ F_i^+(y)&=w^{-\lfloor b_i+D\rfloor}
+                  \prod_j(1+(w-1)A_{ij}y_j),\\
+ F_i^-(y)&=w^{\lceil b_i-D\rceil}
+                  \prod_j(1-(1-1/w)A_{ij}y_j).
+ \end{aligned}
+\]
+Let $F$ be their sum over both signs and all rows. At or beyond
+either boundary of $|A_i y-b_i|\le D$ the corresponding term is
+at least one by the chord inequality for the logarithm. Initially
+\[
+ \log F_i^\pm(y^0)
+ \le \theta-D\theta+b_i\max\{w-1-\theta,\theta-1+1/w\}
+ \le \theta-I(v,k),
+\]
+using $w-1/w\ge2\log w$ and $b_i\le k$. Consequently
+$F(y^0)\le 2v e^{-70}/H^2$.
+
+For $k\le2^{40}h^2$ we have $v\le2^{41}H^2$, so $F(y^0)<1$.
+Among any three fractional coordinates choose two whose costs
+have the same weak sign. The two-coordinate move of
+Section~\ref{sec:upper} preserves cost and does not increase $F$,
+since within each product the two varying factors have opposite
+slopes or a zero slope. Round the last at most two coordinates
+individually in the direction of nondecreasing profit.
+The error is at most $D+2$. Since $(v+2)/k\le5H$,
+\[
+ I(v+2,k)\le I(v-1,k)+3\log(5H)\le H+5\log H+90 .
+\]
+
+For $k>2^{40}h^2$ use $R,B$ of Section~\ref{sec:upper}.
+Now $(D+B)/k\le2\sqrt{H/k}$, $w\le2$ and $F(y^0)<R/64$.
+Apply the same descent to $\Phi=F+(R/(64h))\log(1+V/R)$,
+preserving profit and clipping at either band boundary.
+Each tight face contributes at least one. For either sign the
+logarithmic derivatives of the individual affine factors have
+absolute value at most $\beta=w-1$, with $\beta^2\le4H/k$.
+The projected trace estimate uses only the squares of these
+derivatives and the positive semidefiniteness of the complementary
+projection. The third derivative bounds likewise use absolute
+values. Thus the same descent and step counts apply, with at most
+$m$ box endpoints and $2m$ band faces. If any coordinates remain
+fractional, there are fewer than $4R$. Apply Lemma~\ref{lem:finish} with
+costs $|c_j|$, complementing coordinates with $c_j>0$ and negating
+the corresponding columns. This gives nondecreasing profit and
+additional error at most $B$. Since
+$(B+1)\log((v+B)/k)<3$, we have $I(v+B,k)<I(v-1,k)+3$.
+
+All threshold calculations use harmonic denominators dividing
+$(m^2)!$, and the product exponents have absolute value at most
+$2m$. The bit bounds of Section~\ref{sec:bits} apply to the
+restricted LP and both band faces. Restoring the fixed coordinates
+gives the oracle of Lemma~\ref{lem:decompose} for the set of bits
+satisfying the claimed error bound.
+\end{proof}

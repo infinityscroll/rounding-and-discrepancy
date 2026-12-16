@@ -1,0 +1,258 @@
+\section{Periodicity at fixed row count}\label{sec:period}
+
+For the rest of the paper $H$ denotes a determinant bound,
+independent of the earlier asymptotic parameter. Retain $A,n,P$
+from Section~\ref{sec:bridge}.
+For a vertex $v$ of $P$ write $d(v)$ for its least positive integral
+denominator and $z(v)=d(v)v$.  Set
+\[
+ H=\left\lfloor 2^{-m}(m+1)^{(m+1)/2}\right\rfloor,\qquad
+ G=nH,\qquad K=(n+1)^2(H+1)^2,
+\]
+\[
+ L_m=\mathop{\mathrm{lcm}}_{v\in\mathrm{vert}(P)}d(v).
+\]
+Call $x\in\mathbb Z_{\ge0}^n$ of degree $s$ if $Ax=s\mathbf1$.
+Its entries count points by their nonempty membership types.
+At degree $pk+r$ call $x$ an obstruction if it cannot be written
+as a sum of $p$ nonnegative integer vectors $c_j$ with
+$Ac_j\ge k\mathbf1$.  Thus $R_m(p,k)>r$ exactly when an obstruction
+exists, by monotonicity under trimming each set separately.  If sets must be distinct,
+one can discard duplicates and adjoin fresh
+disjoint sets of the same size.
+
+The support columns of a vertex are independent, since a dependence
+would allow a small perturbation in both directions. Conversely,
+independence implies extremality. Every binary $m$ by $m$ determinant
+has absolute value at most $H$, by bordering with a first row and
+column of ones, replacing the original block $B$ by
+$\mathbf1\mathbf1^{\mathsf T}-2B$, and applying Hadamard's inequality.
+Extending the support to a column basis and using Cramer's rule gives
+$d(v)\le H$.  By Carath\'eodory's theorem, any nonzero vector of
+positive degree with nonnegative entries is a nonnegative real
+combination of at most $n$ vectors $z(v)$, by normalizing to $P$.
+
+\begin{lemma}\label{lem:period-lift}
+Suppose $x$ is an obstruction at $(p,k,r)$ and
+$x_i\ge pG$ on the support of a vertex $v$. Then $x+pz(v)$
+is an obstruction at $(p,k+d(v),r)$.
+\end{lemma}
+
+\begin{proof}
+For any feasible instance with demand $b$ choose a coloring minimizing
+$\sum_j\|u_j\|_2^2$, where $u_j=(c_j,Ac_j-b\mathbf1)$.
+Every difference $w=u_j-u_\ell$ belongs to the kernel of
+$M=[A,-I_m]$. We show $\|w\|_\infty\le G$.
+
+Intersect this kernel with the closed coordinate orthant of $w$,
+setting its zero coordinates to zero. The resulting pointed cone
+has dimension at most $n$. On an extreme ray the support columns
+of $M$ have a one-dimensional space of relations, since otherwise
+one could perturb in both directions within the support. Its primitive
+integer generator $g$ therefore satisfies $\|g\|_\infty\le H$. To see this,
+extend all but one support column to a basis of $M$, and use the
+maximal minors of that basis with the omitted column appended.
+Changing signs of the identity columns makes the matrix binary.
+By conic Carath\'eodory, $w$ is a nonnegative combination of at most
+$n$ such generators. If $\|w\|_\infty>G$, some coefficient exceeds
+one. For the corresponding $g$ we have $|w_i|>|g_i|$ wherever
+$g_i\ne0$, with matching signs. Subtracting $g$ from the first
+vector and adding it to the second preserves nonnegativity, the
+coloring equations and the totals. The energy drops by
+$2(\langle w,g\rangle-\|g\|_2^2)>0$, a contradiction.
+
+Apply this bound to a hypothetical minimum-energy coloring of $x+pz(v)$.
+On the support of $v$ the average count is at least $G+z(v)_i$,
+so each color contains at least $z(v)_i$ there. Removing $z(v)$
+from each color gives a coloring of $x$, a contradiction.
+\end{proof}
+
+We use the following elementary grouping observation. From a list of
+at least $d$ positive integer degrees one can take a nonempty group
+of at most $d$ terms with sum divisible by $d$, by comparing the
+first $d+1$ partial sums, including zero, modulo $d$. Repetition
+leaves fewer than $d$ ungrouped terms.
+
+\begin{theorem}\label{thm:period-cutoff}
+For all $p\ge2$ and $k\ge K$,
+\[
+ R_m(p,k+L_m)=R_m(p,k).
+\]
+The least eventual period in $k$ common to all $p$ is $L_m$.
+More precisely, for $k\ge K$ and $r\ge0$,
+\[
+ L_m\mid k\ \Longrightarrow\ R_m(p,k)=0,
+\]
+\[
+ p\ge m(r+1)\ \Longrightarrow\
+ \bigl(R_m(p,k)>r\ \Longleftrightarrow\ L_m\nmid k\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $z_i=z(v_i)$ and $d_i=d(v_i)$. Given an obstruction $x$
+with $k\ge K$, express $x/p=\sum_{i=1}^t\beta_i z_i$ with
+$t\le n$. Since $\sum_i\beta_i d_i=k+r/p\ge K>nGH$,
+some $\beta_h\ge G$. Reserve $Gz_h$ and put $d=d_h$.
+Take the integer parts of the remaining coefficients, viewing each
+whole copy of $z_i$ as an item of degree $d_i$. Group these items
+modulo $d$ as above. Let $y$ be the sum of all grouped items
+and $a$ their total degree. The remaining degree satisfies
+\[
+  k+r/p-a< Gd+(n+d-1)H\le GH+(n+H-1)H<K.
+\]
+If $a<k$, put $x_0=x-py$ and $k_0=k-a$.
+If $a\ge k$, remove only a maximal initial sequence of groups of
+total degree $a'<k$, putting $x_0=x-py'$ for their sum $y'$
+and $k_0=k-a'$. In this case $k_0\le dH<K$ by the next group.
+In either case $1\le k_0<K$, $k_0\equiv k\pmod d$, and
+$x_0\ge pGz_h$. It is still an obstruction at $(p,k_0,r)$,
+since adding the removed items to every color would otherwise
+color $x$.
+
+Conversely, any such obstruction $x_0$ with $x_0\ge pGz_h$
+lifts by Lemma~\ref{lem:period-lift} to every $k\ge K$ congruent
+to $k_0$ modulo $d_h$. Thus for fixed $p,r$, the obstruction set at or above
+the cutoff is a union of residue classes with moduli dividing $L_m$.
+This proves periodicity.
+
+Suppose now $L_m\mid k$. It suffices by trimming to consider
+degree $pk$. We show how to extract an integral block of degree $k$
+from any vector of degree $qk$ with $q\ge2$, and then iterate.
+Decompose the vector as $\sum_i\alpha_i z_i$ with $t\le n$.
+Some $\alpha_h\ge H$, since $qk>nH^2$. Reserve $H$ copies of
+$z_h$ and group the remaining whole copies modulo $d=d_h$.
+The grouped degree exceeds
+\[
+ qk-Hd-(n+d-1)H\ \ge\ k,
+\]
+where $K\ge(n+2H-1)H$. Take a maximal initial sequence of groups
+of total degree at most $k$. The gap is a multiple of $d$ smaller
+than $dH$, so the reserved copies fill it exactly. The resulting
+block is integral and bounded coordinatewise by the original vector.
+
+If $L_m\nmid k$, choose a vertex $v$ with $kv$ nonintegral.
+Start with counts $\lfloor(pk+r)v\rfloor$. Each row lacks at
+most $m-1$ points since the support has size at most $m$.
+Use a common pool of at most $m-1$ new points, giving each row
+as many as it lacks. In a feasible coloring at most $mr$ colors
+have positive surplus in some row, and at most $m-1$ colors
+meet the pool. For $p\ge m(r+1)$ a remaining color would be
+supported on $\mathrm{supp}(v)$ and have every row sum $k$.
+Independence forces its count vector to equal $kv$, impossible.
+Taking $r=0$ and any fixed $p\ge\max\{2,m\}$ now shows that every
+eventual common period must carry sufficiently large multiples of
+$L_m$ to multiples of $L_m$, proving minimality.
+\end{proof}
+
+\begin{corollary}\label{cor:period-semilinear}
+For fixed $m$ the triples $(p,k,r)$ with $p\ge2$, $k\ge1$,
+$r\ge0$ and $R_m(p,k)>r$ form an effectively semilinear set.
+Moreover,
+\[
+ \lambda_m(k)=k\quad\Longleftrightarrow\quad L_m\mid k.
+\]
+The bounded error $E(p,k)=R_m(p,k)-p(\lambda_m(k)-k)$ is
+eventually periodic in $p$, with a single threshold and period
+valid for every $k\ge1$.
+\end{corollary}
+
+\begin{proof}
+For fixed $b\ge1$ let
+$C_b=\{c\in\{0,\ldots,b\}^n:Ac\ge b\mathbf1\}$.
+Truncating each color coordinatewise at $b$ preserves feasibility.
+Thus $x$ admits the coloring precisely when some nonnegative
+integers $t_c$ satisfy
+\[
+ \sum_{c\in C_b}t_c=p,\qquad
+ \sum_{c\in C_b}t_c c\le x,
+\]
+since all leftovers can be assigned freely. For each fixed $k=b$
+this is a Presburger test, as is $Ax=(pb+r)\mathbf1$.
+Below $K$ use these finitely many tests. For $k\ge K$ use the finite
+disjunction over $1\le b<K$ and vertices $v$ of the existence of an
+obstruction at $(p,b,r)$ satisfying $x\ge pGz(v)$, together with
+$k\equiv b\pmod{d(v)}$. This gives effective semilinearity by
+Presburger elimination and the Ginsburg--Spanier theorem~\cite{gs}.
+
+The covering polyhedron defining $\lambda_m(k)$ is
+$\mathrm{conv}(C_k)+\mathbb R_{\ge0}^n$, so $\lambda_m(k)$ is
+rational by testing the finitely many vertices of $P$ and is at
+least $k$ by row sums. Equality holds if $kv$ is integral for every vertex $v$.
+Conversely, if equality holds, represent $kv$ in that polyhedron for an arbitrary vertex $v$.
+Row sums force the orthant term to vanish, since $A$ has no zero
+column, and force every contributing cover to have all row sums
+$k$. Each is supported on $\mathrm{supp}(v)$, so independence
+forces each to equal $kv$. This proves the stated equivalence.
+
+Theorem~\ref{thm:bridge} gives a uniform bound on $E$ and identifies
+$\lambda_m(k)-k$ with $\lim_{p\to\infty}R_m(p,k)/p$. Hence the
+slope and $E$ inherit the period in $k$ above $K$. For each of
+the finitely many representatives $1\le k<K+L_m$, the graph of
+$R_m(p,k)$ is Presburger definable by the first assertion, and
+$E(p,k)$ takes finitely many rational values. Each level set in
+$p$ is Presburger definable after clearing denominators and thus
+ultimately periodic. Taking the largest threshold and a common
+multiple of the periods proves uniformity.
+\end{proof}
+
+\begin{corollary}\label{cor:least}
+The function $k(G_m^{\rm set}(k)-1)$ is eventually periodic and
+its least eventual period is exactly $L_m$.
+\end{corollary}
+\begin{proof}
+This is the slope $\delta_m(k)$. It inherits the period by taking
+limits in Theorem~\ref{thm:period-cutoff}. Its zeros are precisely
+the positive multiples of $L_m$ by Corollary~\ref{cor:period-semilinear}.
+Thus any eventual period is a multiple of $L_m$.
+\end{proof}
+
+\subsection{Three rows without a size assumption}
+For a family of three sets let $S$ be the number of points in
+exactly one or all three of the sets.
+\begin{proposition}
+If the three sets have size $pk+r$, a coloring exists if and only
+if $k$ is even or $S\ge p-3r$. Consequently
+\[
+ R_3(p,k)=
+ \begin{cases}
+ 0 &\text{if $k$ is even},\\
+ \lfloor(p+1)/3\rfloor &\text{if $k$ is odd}.
+ \end{cases}
+\]
+In particular $G_3^{\rm set}(k)$ is one for even $k$ and
+$1+1/(3k)$ for odd $k$.
+\end{proposition}
+\begin{proof}
+For odd $k$ a color using no point of odd membership contributes
+at least $3k+1$ incidences by parity. There are at least $p-S$
+such colors, proving necessity.
+
+A unit is a group of points contributing one to each row. A
+triangle consists of one point of each of the three pair types.
+Let $a_i$ count points only in row $i$ and $b_i$ those in the two
+other rows only. Then $q=b_i-a_i$ is independent of $i$ by equality
+of the sizes. If $q<0$, pair each doubleton with an opposite
+singleton. The remaining singletons occur in equal numbers and
+give more units. Triple points are units as well. The resulting
+$pk+r$ units suffice by giving $k$ to each color and distributing
+the remainder arbitrarily. Henceforth assume $q\ge0$ and
+pair each singleton with an opposite doubleton, leaving $S$ units
+and $q$ triangles with $S+2q=pk+r$.
+
+Write $h=\lfloor k/2\rfloor$. When $q\le ph$, distribute the
+triangles with at most $h$ per color and fill the deficits with
+units. Otherwise give $h$ triangles to each color. This suffices
+for even $k$. For odd $k$ there are $u=q-ph$ triangles left, with
+$S+2u=p+r$. List their $3u$ points by cycling through the three
+pair types. Consecutive disjoint pairs give $\lfloor3u/2\rfloor$
+covers of demand one. Together with the units this gives
+$p+r-\lceil u/2\rceil\ge p$ covers since $S\ge p-3r$ implies
+$u\le2r$.
+
+The least possible $S$ is zero or one according to the parity of
+$pk+r$, attained with triangles and at most one triple point.
+For odd $k$ this parity agrees with that of $p-3r$. Hence all
+families work exactly when $p\le3r+1$. The gap formula follows
+from Theorem~\ref{thm:bridge} by letting $p$ grow.
+\end{proof}

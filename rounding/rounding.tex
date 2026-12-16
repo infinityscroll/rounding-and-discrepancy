@@ -1,0 +1,82 @@
+\appendix
+\section{A rational implementation of the final rounding}\label{app:round}
+
+The order in Lemma~\ref{lem:finish} is the rectangular Spencer
+bound \cite{sp}. Deterministic partial coloring and regularization
+methods appear in \cite{lrr,pv}. We include a proof to specify
+comparisons, input lengths and cost control in the same arithmetic
+model as Section~\ref{sec:upper}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:finish}]
+Work in phases. At the start of a phase let $n$ be the number of
+fractional coordinates. Stop and round these down if $n<8$.
+Otherwise restrict to the $n$ columns in question, write $z^0$ for
+the vector at the start of the phase, and put
+\[
+ p=\lceil\log_2(8m/n)\rceil,\qquad T^2=256np,\qquad
+ d_i=M_i(z-z^0),\qquad U_i=(1+d_i^2/T^2)^p.
+\]
+Here $M_i$ is the restricted row. Keep the cost fixed and use
+\[
+ F=\sum_{i=1}^m U_i,\qquad
+ \Psi=\log F-(p/n)\|z\|_2^2 .
+\]
+Initially $\Psi\le\log m$. After each step hold any coordinates
+at endpoints fixed and freeze the linear form of any row for which
+$U_i\ge8^p$, for the rest of the phase. As long as $\Psi$ does
+not increase, $F\le me^p\le m4^p$, so at most $m2^{-p}\le n/8$
+rows are frozen. Until at least half the coordinates have reached
+endpoints, the projection $P$ onto the joint kernel of the fixed
+coordinates, frozen rows and cost has rank at least
+$n/2-n/8-1\ge n/4$.
+
+End each phase as soon as at least half its starting coordinates
+are integral. Use the first eligible direction in index order
+and break slope ties by taking the positive sign.
+
+As a function of the scalar $d_i$, $U_i$ has
+$|U_i''|\le 3p^2 U_i/T^2$, by differentiating its logarithm.
+Since row norms are at most $\sqrt n$, dropping the negative
+semidefinite term in the Hessian of $\log F$ gives
+\[
+ \operatorname{tr}(P\nabla^2\Psi)
+    \le 3p^2 n/T^2-(2p/n)\operatorname{rank}P\le-p/4 .
+\]
+By \eqref{eq:project} take $v=\pm Pe_j$ with curvature at most
+$-p/(4n)$ and nonpositive slope. Move by
+$\tau=1/(n\lceil\sqrt p\rceil)$ along $v$, clipping the step at the
+first box endpoint.
+
+To verify descent, put $b_*=(16\sqrt p)^{-1}$.
+Along this line $|(d_i/T)'|\le b_*$. The first three derivatives
+of $\log(1+x^2)$ have absolute values at most $1,2,6$. Thus
+\[
+ |F'|/F\le p b_*,\quad
+ |F''|/F\le(2p+p^2)b_*^2,\quad
+ |F'''|/F\le(6p+6p^2+p^3)b_*^3.
+\]
+Consequently $|\Psi'''|\le(6p+12p^2+6p^3)b_*^3\le3p^{3/2}/512$.
+Taylor's inequality shows that a step of parameter $a\le\tau$
+decreases $\Psi$ by at least $pa^2/(16n)$. Since
+$\Psi\ge\log m-p$, at most $64pn^3$ full steps occur and at most
+$n$ clipped ones. The derivative comparisons, powers and threshold
+comparisons use only rational arithmetic, as $p$ is an integer
+found by doubling and only $T^2$ is needed. The denominator argument
+of Section~\ref{sec:bits} applies unchanged. Freezing a row uses
+its original normal. The current value of that row is never needed
+as a new normal or a clipping threshold.
+
+Each row changes by at most $\sqrt n\,\tau\le1$ per step.
+Before reaching the freezing threshold it satisfies $|d_i|<\sqrt7 T$,
+so the phase error is at most $\sqrt7 T+1$. To sum these errors set
+$L=\log_2(2m/u)\ge1$ with $u$ the original number of columns.
+In phase $j$ starting at $j=0$, $n\le u2^{-j}$, so
+$n p\le u2^{-j}(L+3+j)$ by monotonicity of
+$x(\log_2(8m/x)+1)$ on $(0,m]$. Summing, and using
+$\sqrt{L+3+j}\le\sqrt L(2+j)$, yields total error at most
+\[
+  7+(16\sqrt7+1)\sqrt{uL}\sum_{j\ge0}2^{-j/2}(2+j)
+               \le 2048\sqrt{u\log(2m/u)}.
+\]
+The last rounding down cannot increase cost. This proves the lemma.
+\end{proof}

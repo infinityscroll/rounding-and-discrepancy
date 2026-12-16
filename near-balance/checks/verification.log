@@ -1,0 +1,8 @@
+Signed systems, exact kernel and rank 4145
+Quota, residue and size checks 107432
+Odd versus even comparison, k = 1 through 100000
+Equal initial divisor and enlarged-interval separation, r = 0 through 40
+Matching variance and total exceptions 6561 assignments of which 105 have all widths at most one
+Exact convex inequalities for subset sums 179392
+Floating-point exponent and cutoff diagnostics 348652
+PASS
